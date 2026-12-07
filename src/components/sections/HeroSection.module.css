@@ -11,7 +11,14 @@
   flex-direction: column;
 
   width: 100%;
-  min-height: calc(100svh - 81px);
+
+  min-height: calc(
+    100svh - var(--hero-top-offset, 81px)
+  );
+
+  min-height: calc(
+    100dvh - var(--hero-top-offset, 81px)
+  );
 
   overflow: hidden;
 
@@ -26,6 +33,7 @@
 .background {
   position: absolute;
   inset: 0;
+
   z-index: -4;
 
   overflow: hidden;
@@ -47,6 +55,7 @@
 .overlay {
   position: absolute;
   inset: 0;
+
   z-index: -2;
 
   pointer-events: none;
@@ -72,8 +81,11 @@
 
   display: flex;
   flex: 1;
+
   flex-direction: column;
   justify-content: center;
+
+  min-width: 0;
 
   padding-top: 55px;
   padding-bottom: 90px;
@@ -89,6 +101,8 @@
   z-index: 2;
 
   width: 100%;
+  min-width: 0;
+
   max-width: 820px;
 }
 
@@ -168,6 +182,7 @@
   max-width: 510px;
 
   margin-top: 27px;
+
   padding-left: 19px;
 
   border-left: 2px solid var(--brand-blue);
@@ -240,6 +255,7 @@
   padding: 16px 23px;
 
   border: 1px solid rgba(23, 74, 139, 0.4);
+
   border-radius: 10px;
 
   background: rgba(255, 255, 255, 0.35);
@@ -263,6 +279,7 @@
 .secondaryButton::before {
   position: absolute;
   inset: 0;
+
   z-index: -1;
 
   content: "";
@@ -318,6 +335,7 @@
   left: clamp(20px, 4vw, 80px);
 
   display: flex;
+
   align-items: center;
   justify-content: space-between;
 
@@ -370,6 +388,8 @@
   align-items: center;
   justify-content: center;
 
+  flex-shrink: 0;
+
   gap: 10px;
 
   padding: 9px 14px;
@@ -396,6 +416,8 @@
 }
 
 .scrollButton svg {
+  flex-shrink: 0;
+
   transition: transform 350ms ease;
 }
 
@@ -419,6 +441,7 @@
 .steamContainer {
   position: absolute;
   inset: 0;
+
   z-index: -3;
 
   overflow: hidden;
@@ -436,19 +459,6 @@
 
 
 /* ========================================
-   DESKTOP / MOBILE STEAM VISIBILITY
-======================================== */
-
-.desktopSteam {
-  display: inline;
-}
-
-.mobileSteam {
-  display: none;
-}
-
-
-/* ========================================
    DESKTOP STEAM LAYERS
 ======================================== */
 
@@ -459,6 +469,7 @@
   transform-origin: center bottom;
 
   animation-timing-function: ease-in-out;
+
   animation-iteration-count: infinite;
 
   animation-play-state: paused;
@@ -471,25 +482,33 @@
 
 .steamOne {
   animation-name: enhancedSteamOne;
+
   animation-duration: 5.5s;
+
   animation-delay: -1s;
 }
 
 .steamTwo {
   animation-name: enhancedSteamTwo;
+
   animation-duration: 6.5s;
+
   animation-delay: -3.5s;
 }
 
 .steamThree {
   animation-name: enhancedSteamThree;
+
   animation-duration: 7.5s;
+
   animation-delay: -5s;
 }
 
 .steamFour {
   animation-name: enhancedSteamFour;
+
   animation-duration: 8.5s;
+
   animation-delay: -6.5s;
 }
 
@@ -660,33 +679,121 @@
 
 
 /* ========================================
-   LIGHTWEIGHT MOBILE STEAM
+   MOBILE STEAM AREA
+======================================== */
+
+.mobileSteam {
+  display: none;
+}
+
+
+/* ========================================
+   MOBILE STEAM SOURCE
+======================================== */
+
+.steamSource {
+  position: absolute;
+
+  width: 0;
+  height: 0;
+
+  /*
+    Eski tarayıcılar için
+    varsayılan buhar konumu.
+  */
+
+  left: 22%;
+  top: 69.6%;
+}
+
+
+/* ========================================
+   MOBILE STEAM LAYERS
 ======================================== */
 
 .mobileSteamLayer {
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  display: block;
+
+  width: 135px;
+  height: 210px;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
   opacity: 0;
 
-  transform-box: fill-box;
   transform-origin: center bottom;
 
+  /*
+    Buhar dokusu.
+
+    SVG filter, blur, brightness veya
+    displacement kullanılmaz.
+
+    Sadece yumuşak gradyan geçişleri.
+  */
+
+  background:
+    radial-gradient(
+      ellipse 44% 35% at 49% 78%,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(245, 249, 253, 0.78) 30%,
+      rgba(218, 228, 239, 0.36) 65%,
+      transparent 100%
+    ),
+
+    radial-gradient(
+      ellipse 47% 40% at 38% 48%,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(245, 249, 253, 0.68) 30%,
+      rgba(218, 228, 239, 0.30) 65%,
+      transparent 100%
+    ),
+
+    radial-gradient(
+      ellipse 48% 34% at 60% 25%,
+      rgba(255, 255, 255, 0.88) 0%,
+      rgba(242, 247, 252, 0.55) 35%,
+      transparent 100%
+    );
+
   animation-timing-function: ease-in-out;
+
   animation-iteration-count: infinite;
 
   animation-play-state: paused;
 }
 
-.mobileSteamOne {
-  animation-name: mobileSteamRiseOne;
 
-  animation-duration: 7s;
-  animation-delay: -2s;
+/* ========================================
+   MOBILE STEAM LAYER ONE
+======================================== */
+
+.mobileSteamOne {
+  animation-name: mobileSteamFlowOne;
+
+  animation-duration: 5.5s;
+
+  animation-delay: -1.5s;
 }
 
-.mobileSteamTwo {
-  animation-name: mobileSteamRiseTwo;
 
-  animation-duration: 9s;
-  animation-delay: -5s;
+/* ========================================
+   MOBILE STEAM LAYER TWO
+======================================== */
+
+.mobileSteamTwo {
+  animation-name: mobileSteamFlowTwo;
+
+  animation-duration: 7s;
+
+  animation-delay: -4s;
 }
 
 
@@ -694,33 +801,40 @@
    MOBILE STEAM ANIMATION 01
 ======================================== */
 
-@keyframes mobileSteamRiseOne {
+@keyframes mobileSteamFlowOne {
   0% {
     opacity: 0;
 
     transform:
-      translate(0px, 10px)
-      scale(0.7);
+      translate(-50%, 8px)
+      scale(0.65, 0.65)
+      rotate(-5deg);
   }
 
   25% {
-    opacity: 0.65;
+    opacity: 0.88;
   }
 
   55% {
-    opacity: 0.5;
+    opacity: 0.78;
 
     transform:
-      translate(-20px, -50px)
-      scale(1.05);
+      translate(-65%, -45px)
+      scale(1.05, 1.12)
+      rotate(-9deg);
+  }
+
+  80% {
+    opacity: 0.4;
   }
 
   100% {
     opacity: 0;
 
     transform:
-      translate(-55px, -135px)
-      scale(1.45);
+      translate(-85%, -115px)
+      scale(1.4, 1.5)
+      rotate(-14deg);
   }
 }
 
@@ -729,39 +843,46 @@
    MOBILE STEAM ANIMATION 02
 ======================================== */
 
-@keyframes mobileSteamRiseTwo {
+@keyframes mobileSteamFlowTwo {
   0% {
     opacity: 0;
 
     transform:
-      translate(5px, 10px)
-      scale(0.65);
+      translate(-50%, 10px)
+      scale(0.6, 0.7)
+      rotate(4deg);
   }
 
-  30% {
-    opacity: 0.55;
+  25% {
+    opacity: 0.8;
   }
 
-  60% {
-    opacity: 0.4;
+  55% {
+    opacity: 0.68;
 
     transform:
-      translate(20px, -65px)
-      scale(1.1);
+      translate(-35%, -55px)
+      scale(1.1, 1.15)
+      rotate(8deg);
+  }
+
+  80% {
+    opacity: 0.35;
   }
 
   100% {
     opacity: 0;
 
     transform:
-      translate(50px, -145px)
-      scale(1.5);
+      translate(-15%, -125px)
+      scale(1.45, 1.55)
+      rotate(12deg);
   }
 }
 
 
 /* ========================================
-   ANIMATION PERFORMANCE CONTROL
+   STEAM PERFORMANCE CONTROL
 ======================================== */
 
 .hero[data-steam-active="true"] .steamLayer,
@@ -769,14 +890,26 @@
   animation-play-state: running;
 }
 
+.hero[data-steam-active="false"] .steamLayer,
+.hero[data-steam-active="false"] .mobileSteamLayer {
+  animation-play-state: paused;
+}
 
-/*
-  Kalıcı will-change kullanımından kaçınıyoruz.
-  Sadece görünür masaüstü katmanlarına
-  animasyon ipucu veriyoruz.
-*/
+
+/* ========================================
+   DESKTOP STEAM OPTIMIZATION
+======================================== */
 
 @media (min-width: 1024px) {
+
+  .mobileSteam {
+    display: none;
+  }
+
+  .mobileSteamLayer {
+    animation: none;
+  }
+
   .hero[data-steam-active="true"] .steamLayer {
     will-change: transform, opacity;
   }
@@ -784,25 +917,135 @@
 
 
 /* ========================================
-   LIGHTWEIGHT TABLET / MOBILE EFFECTS
+   MOBILE / TABLET STEAM OPTIMIZATION
 ======================================== */
 
 @media (max-width: 1023px) {
-  .desktopSteam {
+
+  /*
+    Mobilde ağır SVG buhar efektinin
+    tamamını gizliyoruz.
+  */
+
+  .steamSvg {
     display: none;
   }
 
-  .desktopSteam .steamLayer {
+  .steamLayer {
     animation: none;
   }
 
-  .mobileSteam {
-    display: inline;
-  }
+
+  /* ========================================
+     MOBILE STEAM CONTAINER
+  ======================================== */
 
   .steamContainer {
+    /*
+      Buhar, beyaz arka plan
+      geçişinin üzerinde görünür.
+
+      Hero metinleri ise buharın
+      üzerinde kalır.
+    */
+
+    z-index: -1;
+
     filter: none;
+
+    container-type: size;
   }
+
+
+  /* ========================================
+     MOBILE STEAM VISIBILITY
+  ======================================== */
+
+  .mobileSteam {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    overflow: hidden;
+
+    pointer-events: none;
+  }
+
+
+  /* ========================================
+     RESPONSIVE STEAM SOURCE
+  ======================================== */
+
+  @supports (width: 1cqw) and (height: 1cqh) {
+
+    .steamSource {
+      /*
+        Kaynak görsel: 1672 x 941
+
+        Buhar başlangıç noktası:
+        X: 1290
+        Y: 655
+
+        Arka plan:
+        object-fit: cover
+        object-position: right center
+
+        Görselin kırpılma oranına göre
+        buhar konumunu hesaplıyoruz.
+      */
+
+      left: clamp(
+        4%,
+        calc(
+          100% - max(
+            22.85cqw,
+            40.60cqh
+          )
+        ),
+        96%
+      );
+
+      top: clamp(
+        0%,
+        calc(
+          50% + max(
+            11.03cqw,
+            19.61cqh
+          )
+        ),
+        100%
+      );
+    }
+
+    .mobileSteamLayer {
+      width: clamp(
+        92px,
+        20cqh,
+        150px
+      );
+
+      height: clamp(
+        140px,
+        32cqh,
+        230px
+      );
+    }
+  }
+
+
+  /* ========================================
+     ACTIVE MOBILE STEAM OPTIMIZATION
+  ======================================== */
+
+  .hero[data-steam-active="true"] .mobileSteamLayer {
+    will-change: transform, opacity;
+  }
+
+
+  /* ========================================
+     LIGHTWEIGHT MOBILE BUTTONS
+  ======================================== */
 
   .secondaryButton {
     backdrop-filter: none;
@@ -823,29 +1066,24 @@
 
 
 /* ========================================
-   DISABLE UNUSED MOBILE ANIMATIONS
-======================================== */
-
-@media (min-width: 1024px) {
-  .mobileSteamLayer {
-    animation: none;
-  }
-}
-
-
-/* ========================================
    DESKTOP RESPONSIVE
 ======================================== */
 
 @media (min-width: 1280px) {
+
   .hero {
+    /*
+      Masaüstündeki mevcut Hero
+      yüksekliği korunuyor.
+    */
+
     min-height: calc(100svh - 101px);
   }
 }
 
 
 /* ========================================
-   TABLET
+   TABLET RESPONSIVE
 ======================================== */
 
 @media (min-width: 768px) and
@@ -877,20 +1115,55 @@
 
 
 /* ========================================
-   MOBILE
+   MOBILE RESPONSIVE
 ======================================== */
 
 @media (max-width: 767px) {
 
-  .container {
-    justify-content: flex-start;
+  /* ========================================
+     MOBILE FULL VIEWPORT HERO
+  ======================================== */
 
-    padding-top: clamp(28px, 6svh, 65px);
-    padding-bottom: 80px;
+  .hero {
+    min-height: calc(
+      100svh - var(--hero-top-offset, 81px)
+    );
+
+    min-height: calc(
+      100dvh - var(--hero-top-offset, 81px)
+    );
   }
 
 
-  /* MOBILE BACKGROUND */
+  /* ========================================
+     MOBILE HERO CONTAINER
+  ======================================== */
+
+  .container {
+    flex: 1;
+
+    justify-content: flex-start;
+
+    gap: 24px;
+
+    padding-top: clamp(
+      28px,
+      6svh,
+      65px
+    );
+
+    padding-bottom: 18px;
+
+    padding-bottom: max(
+      18px,
+      env(safe-area-inset-bottom)
+    );
+  }
+
+
+  /* ========================================
+     MOBILE BACKGROUND OVERLAY
+  ======================================== */
 
   .overlay {
     background: linear-gradient(
@@ -904,12 +1177,10 @@
     );
   }
 
-  .steamContainer {
-    z-index: -1;
-  }
 
-
-  /* MOBILE CONTENT */
+  /* ========================================
+     MOBILE CONTENT
+  ======================================== */
 
   .content {
     max-width: 100%;
@@ -929,9 +1200,16 @@
   }
 
   .title {
-    font-size: clamp(34px, 9vw, 58px);
+    font-size: clamp(
+      34px,
+      9vw,
+      58px
+    );
+
     font-weight: 750;
+
     line-height: 1.15;
+
     letter-spacing: -0.06em;
   }
 
@@ -939,14 +1217,18 @@
     max-width: 390px;
 
     margin-top: 19px;
+
     padding-left: 13px;
 
     font-size: 14px;
+
     line-height: 1.75;
   }
 
 
-  /* MOBILE CTA BUTTONS */
+  /* ========================================
+     MOBILE CTA BUTTONS
+  ======================================== */
 
   .actions {
     gap: 10px;
@@ -972,16 +1254,38 @@
   }
 
 
-  /* MOBILE BOTTOM */
+  /* ========================================
+     MOBILE HERO BOTTOM
+  ======================================== */
 
   .bottom {
-    bottom: 18px;
+    /*
+      Mobilde absolute konumlandırma
+      yerine flex düzenini kullanıyoruz.
+
+      Böylece küçük ekranlarda alt
+      bölüm içeriklerin üzerine binmez.
+    */
+
+    position: relative;
+
+    inset: auto;
+
+    width: 100%;
+
+    margin-top: auto;
+
+    gap: 10px;
 
     padding-top: 12px;
   }
 
   .bottomBrand {
+    flex-wrap: wrap;
+
     gap: 7px;
+
+    min-width: 0;
 
     font-size: 10px;
   }
@@ -996,6 +1300,8 @@
     padding: 8px 11px;
 
     font-size: 11px;
+
+    white-space: nowrap;
   }
 }
 
@@ -1014,11 +1320,13 @@
     margin-bottom: 15px;
 
     font-size: 8px;
+
     letter-spacing: 0.08em;
   }
 
   .description {
     font-size: 13px;
+
     line-height: 1.65;
   }
 
@@ -1040,6 +1348,10 @@
   .bottomBrand {
     font-size: 9px;
   }
+
+  .bottomDivider {
+    width: 8px;
+  }
 }
 
 
@@ -1056,7 +1368,11 @@
   }
 
   .title {
-    font-size: clamp(40px, 3.9vw, 70px);
+    font-size: clamp(
+      40px,
+      3.9vw,
+      70px
+    );
   }
 
   .eyebrow {
@@ -1088,6 +1404,8 @@
 
   .container {
     padding-top: 24px;
+
+    gap: 18px;
   }
 
   .eyebrow {
@@ -1107,26 +1425,68 @@
 
 
 /* ========================================
+   VERY SHORT MOBILE SCREENS
+======================================== */
+
+@media (max-height: 570px) and
+       (max-width: 767px) {
+
+  .container {
+    padding-top: 18px;
+
+    gap: 15px;
+  }
+
+  .title {
+    font-size: clamp(
+      28px,
+      7.8vw,
+      40px
+    );
+  }
+
+  .eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .description {
+    margin-top: 12px;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+  }
+
+  .actions {
+    margin-top: 15px;
+  }
+
+  .bottom {
+    padding-top: 10px;
+  }
+}
+
+
+/* ========================================
    REDUCED MOTION / ACCESSIBILITY
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .steamContainer {
-    display: none;
-  }
-
   .steamLayer,
   .mobileSteamLayer {
     animation: none;
 
-    opacity: 0;
-
     will-change: auto;
   }
 
-  .hero[data-steam-active="true"] .steamLayer {
+  .hero[data-steam-active="true"] .steamLayer,
+  .hero[data-steam-active="true"] .mobileSteamLayer {
     will-change: auto;
+  }
+
+  .steamSvg {
+    display: none;
   }
 
   .primaryButton,
@@ -1136,5 +1496,28 @@
   .secondaryButton svg,
   .scrollButton svg {
     transition: none;
+  }
+}
+
+
+/* ========================================
+   STATIC MOBILE STEAM - REDUCED MOTION
+======================================== */
+
+@media (max-width: 1023px) and
+       (prefers-reduced-motion: reduce) {
+
+  .mobileSteamOne {
+    animation: none;
+
+    opacity: 0.55;
+
+    transform:
+      translate(-50%, -12px)
+      scale(1);
+  }
+
+  .mobileSteamTwo {
+    display: none;
   }
 }

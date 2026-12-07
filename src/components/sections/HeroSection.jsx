@@ -37,7 +37,7 @@ function WhatsAppIcon({ size = 21 }) {
       fill="currentColor"
       aria-hidden="true"
     >
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.496.099-.199.049-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.075-.792.372-.272.298-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.298-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.496.099-.199.049-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.075-.792.372-.272.298-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
 
       <path d="M11.999 0C5.372 0 0 5.373 0 12c0 2.12.552 4.19 1.602 6.016L0 24l6.15-1.61A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.626 0 11.999 0zM12 21.9a9.84 9.84 0 0 1-5.026-1.373l-.36-.214-3.65.956.975-3.557-.235-.376A9.85 9.85 0 0 1 2.1 12c0-5.459 4.441-9.9 9.9-9.9s9.9 4.441 9.9 9.9-4.441 9.9-9.9 9.9z" />
     </svg>
@@ -101,7 +101,7 @@ const desktopSteamPaths = [
 
 
 /* ========================================
-   OPTIMIZED STEAM EFFECT
+   RESPONSIVE STEAM EFFECT
 ======================================== */
 
 function SteamEffect() {
@@ -110,6 +110,11 @@ function SteamEffect() {
       className={styles.steamContainer}
       aria-hidden="true"
     >
+
+      {/* ========================================
+          DESKTOP REALISTIC SVG STEAM
+      ======================================== */}
+
       <svg
         className={styles.steamSvg}
         viewBox="0 0 1672 941"
@@ -119,7 +124,7 @@ function SteamEffect() {
       >
         <defs>
 
-          {/* DESKTOP STEAM GRADIENT */}
+          {/* STEAM GRADIENT */}
 
           <linearGradient
             id="arasSteamGradient"
@@ -161,7 +166,7 @@ function SteamEffect() {
           </linearGradient>
 
 
-          {/* DESKTOP ORGANIC STEAM FILTER */}
+          {/* DESKTOP STEAM TEXTURE */}
 
           <filter
             id="arasSteamFilter"
@@ -187,151 +192,68 @@ function SteamEffect() {
               yChannelSelector="G"
             />
 
-            <feGaussianBlur stdDeviation="5" />
+            <feGaussianBlur
+              stdDeviation="5"
+            />
           </filter>
-
-
-          {/* LIGHTWEIGHT MOBILE STEAM */}
-
-          <radialGradient
-            id="arasMobileSteam"
-            cx="50%"
-            cy="50%"
-            r="50%"
-          >
-            <stop
-              offset="0%"
-              stopColor="#ffffff"
-              stopOpacity="0.85"
-            />
-
-            <stop
-              offset="35%"
-              stopColor="#ffffff"
-              stopOpacity="0.55"
-            />
-
-            <stop
-              offset="65%"
-              stopColor="#ffffff"
-              stopOpacity="0.22"
-            />
-
-            <stop
-              offset="100%"
-              stopColor="#ffffff"
-              stopOpacity="0"
-            />
-          </radialGradient>
         </defs>
 
 
-        {/* ========================================
-            DESKTOP STEAM - FOUR LAYERS
-        ======================================== */}
+        {/* DESKTOP STEAM LAYERS */}
 
-        <g className={styles.desktopSteam}>
-          <g transform="translate(1290 655)">
-            {desktopSteamPaths.map(
-              (item, index) => (
-                <g
-                  key={index}
-                  className={`
-                    ${styles.steamLayer}
-                    ${item.className}
-                  `}
-                >
-                  <path
-                    d={item.path}
-                    fill="none"
-                    stroke="url(#arasSteamGradient)"
-                    strokeWidth={item.width}
-                    strokeLinecap="round"
-                    filter="url(#arasSteamFilter)"
-                  />
-                </g>
-              )
-            )}
-          </g>
-        </g>
-
-
-        {/* ========================================
-            MOBILE STEAM - TWO LIGHT LAYERS
-        ======================================== */}
-
-        <g className={styles.mobileSteam}>
-          <g transform="translate(1290 655)">
-
-            {/* MOBILE LAYER 01 */}
-
-            <g
-              className={`
-                ${styles.mobileSteamLayer}
-                ${styles.mobileSteamOne}
-              `}
-            >
-              <ellipse
-                cx="-5"
-                cy="-45"
-                rx="35"
-                ry="75"
-                fill="url(#arasMobileSteam)"
-              />
-
-              <ellipse
-                cx="-24"
-                cy="-110"
-                rx="55"
-                ry="85"
-                fill="url(#arasMobileSteam)"
-              />
-
-              <ellipse
-                cx="-45"
-                cy="-190"
-                rx="70"
-                ry="100"
-                fill="url(#arasMobileSteam)"
-              />
-            </g>
-
-
-            {/* MOBILE LAYER 02 */}
-
-            <g
-              className={`
-                ${styles.mobileSteamLayer}
-                ${styles.mobileSteamTwo}
-              `}
-            >
-              <ellipse
-                cx="15"
-                cy="-45"
-                rx="40"
-                ry="70"
-                fill="url(#arasMobileSteam)"
-              />
-
-              <ellipse
-                cx="35"
-                cy="-125"
-                rx="60"
-                ry="95"
-                fill="url(#arasMobileSteam)"
-              />
-
-              <ellipse
-                cx="60"
-                cy="-200"
-                rx="75"
-                ry="105"
-                fill="url(#arasMobileSteam)"
-              />
-            </g>
-          </g>
+        <g transform="translate(1290 655)">
+          {desktopSteamPaths.map(
+            (item, index) => (
+              <g
+                key={index}
+                className={`
+                  ${styles.steamLayer}
+                  ${item.className}
+                `}
+              >
+                <path
+                  d={item.path}
+                  fill="none"
+                  stroke="url(#arasSteamGradient)"
+                  strokeWidth={item.width}
+                  strokeLinecap="round"
+                  filter="url(#arasSteamFilter)"
+                />
+              </g>
+            )
+          )}
         </g>
       </svg>
+
+
+      {/* ========================================
+          MOBILE LIGHTWEIGHT HTML STEAM
+      ======================================== */}
+
+      <div className={styles.mobileSteam}>
+        <div className={styles.steamSource}>
+
+          {/* MOBILE STEAM LAYER ONE */}
+
+          <span
+            className={`
+              ${styles.mobileSteamLayer}
+              ${styles.mobileSteamOne}
+            `}
+          />
+
+
+          {/* MOBILE STEAM LAYER TWO */}
+
+          <span
+            className={`
+              ${styles.mobileSteamLayer}
+              ${styles.mobileSteamTwo}
+            `}
+          />
+
+        </div>
+      </div>
     </div>
   );
 }
@@ -346,6 +268,138 @@ export default function HeroSection() {
 
 
   /* ========================================
+     RESPONSIVE HERO HEIGHT CONTROL
+  ======================================== */
+
+  useEffect(() => {
+    const hero = heroRef.current;
+
+    if (!hero) return;
+
+    const navbar = document.querySelector("header");
+
+    let frameId = null;
+
+    let previousOffset = -1;
+
+
+    /* ========================================
+       CALCULATE AVAILABLE HERO HEIGHT
+    ======================================== */
+
+    const updateHeroHeight = () => {
+      frameId = null;
+
+      /*
+        Hero bölümünün belge başlangıcına olan
+        gerçek uzaklığını hesaplıyoruz.
+
+        Bu değer mevcut Navbar yüksekliğini
+        ve varsa üst taraftaki boşlukları içerir.
+      */
+
+      const heroTop =
+        hero.getBoundingClientRect().top +
+        window.scrollY;
+
+      const offset = Math.max(
+        0,
+        Math.floor(heroTop)
+      );
+
+
+      /*
+        Yalnızca ölçü değiştiğinde
+        CSS değişkenini güncelliyoruz.
+      */
+
+      if (offset !== previousOffset) {
+        previousOffset = offset;
+
+        hero.style.setProperty(
+          "--hero-top-offset",
+          `${offset}px`
+        );
+      }
+    };
+
+
+    /* ========================================
+       SCHEDULE HEIGHT UPDATE
+    ======================================== */
+
+    const scheduleUpdate = () => {
+      if (frameId !== null) return;
+
+      frameId = window.requestAnimationFrame(
+        updateHeroHeight
+      );
+    };
+
+
+    /* INITIAL HEIGHT CALCULATION */
+
+    updateHeroHeight();
+
+
+    /* NAVBAR RESIZE OBSERVER */
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(scheduleUpdate)
+        : null;
+
+    if (navbar) {
+      resizeObserver?.observe(navbar);
+    }
+
+
+    /* WINDOW RESIZE */
+
+    window.addEventListener(
+      "resize",
+      scheduleUpdate,
+      { passive: true }
+    );
+
+
+    /* BROWSER LOAD */
+
+    window.addEventListener(
+      "load",
+      scheduleUpdate
+    );
+
+
+    /* ========================================
+       CLEANUP
+    ======================================== */
+
+    return () => {
+      resizeObserver?.disconnect();
+
+      window.removeEventListener(
+        "resize",
+        scheduleUpdate
+      );
+
+      window.removeEventListener(
+        "load",
+        scheduleUpdate
+      );
+
+      if (frameId !== null) {
+        window.cancelAnimationFrame(frameId);
+      }
+
+      hero.style.removeProperty(
+        "--hero-top-offset"
+      );
+    };
+  }, []);
+
+
+  /* ========================================
      STEAM PERFORMANCE CONTROL
   ======================================== */
 
@@ -354,21 +408,43 @@ export default function HeroSection() {
 
     if (!hero) return;
 
-    let isVisible = false;
+
+    /*
+      IntersectionObserver ilk sonucunu
+      beklemeden mevcut görünürlüğü kontrol et.
+    */
+
+    const rect = hero.getBoundingClientRect();
+
+    let isVisible =
+      rect.bottom > 0 &&
+      rect.top < window.innerHeight;
 
 
     /* ========================================
-       UPDATE ANIMATION STATE
+       UPDATE STEAM ANIMATION STATE
     ======================================== */
 
-    function updateAnimation() {
+    const updateAnimation = () => {
       const shouldAnimate =
         isVisible &&
         document.visibilityState === "visible";
 
-      hero.dataset.steamActive =
-        shouldAnimate ? "true" : "false";
-    }
+      const nextState = shouldAnimate
+        ? "true"
+        : "false";
+
+      if (
+        hero.dataset.steamActive !== nextState
+      ) {
+        hero.dataset.steamActive = nextState;
+      }
+    };
+
+
+    /* INITIAL ANIMATION STATE */
+
+    updateAnimation();
 
 
     /* ========================================
@@ -380,23 +456,17 @@ export default function HeroSection() {
     if ("IntersectionObserver" in window) {
       observer = new IntersectionObserver(
         ([entry]) => {
-          isVisible =
-            entry.isIntersecting &&
-            entry.intersectionRatio >= 0.05;
+          isVisible = entry.isIntersecting;
 
           updateAnimation();
         },
 
         {
-          threshold: 0.05,
+          threshold: 0,
         }
       );
 
       observer.observe(hero);
-    } else {
-      isVisible = true;
-
-      updateAnimation();
     }
 
 
@@ -514,13 +584,6 @@ export default function HeroSection() {
         "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
 
         () => {
-
-          /*
-            Başlığı gizlemiyoruz.
-            Mobilde içerik hemen görünür.
-            Sadece küçük hareketler uygulanır.
-          */
-
           gsap.from(
             [
               "[data-hero-eyebrow]",
@@ -584,7 +647,7 @@ export default function HeroSection() {
 
 
       {/* ========================================
-          OPTIMIZED STEAM
+          RESPONSIVE STEAM EFFECT
       ======================================== */}
 
       <SteamEffect />
