@@ -1,0 +1,404 @@
+
+/* ========================================
+   BEFORE & AFTER SLIDER
+======================================== */
+
+.slider {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-width: 0;
+
+  aspect-ratio: 16 / 10;
+
+  overflow: hidden;
+
+  background: #d7dfe8;
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+
+/* ========================================
+   IMAGE LAYERS
+======================================== */
+
+.imageLayer {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+
+  pointer-events: none;
+  user-select: none;
+
+  -webkit-user-drag: none;
+}
+
+.beforeLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+
+/* ========================================
+   TEMPORARY PLACEHOLDERS
+======================================== */
+
+.beforePlaceholder {
+  background: linear-gradient(
+    135deg,
+    #aab8c7,
+    #cbd5df,
+    #a4b2c3
+  );
+}
+
+.afterPlaceholder {
+  background: linear-gradient(
+    135deg,
+    #edf2f7,
+    #f8fafc,
+    #dce5ee
+  );
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  color: var(--brand-blue);
+  text-align: center;
+
+  pointer-events: none;
+}
+
+.beforePlaceholder .placeholder {
+  right: 50%;
+}
+
+.afterPlaceholder .placeholder {
+  left: 50%;
+}
+
+.placeholder span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.placeholder small {
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+.placeholder svg {
+  opacity: 0.55;
+}
+
+
+/* ========================================
+   BEFORE & AFTER LABELS
+======================================== */
+
+.imageLabel {
+  position: absolute;
+  top: 15px;
+  z-index: 3;
+
+  padding: 9px 13px;
+
+  color: #ffffff;
+
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.09em;
+
+  text-transform: uppercase;
+
+  backdrop-filter: blur(8px);
+
+  pointer-events: none;
+}
+
+.beforeLabel {
+  left: 15px;
+
+  background: rgba(16, 44, 80, 0.78);
+}
+
+.afterLabel {
+  right: 15px;
+
+  background: rgba(23, 74, 139, 0.9);
+}
+
+
+/* ========================================
+   VERTICAL COMPARISON LINE
+======================================== */
+
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 4;
+
+  width: 2px;
+
+  background: #ffffff;
+
+  box-shadow: 0 0 12px rgba(16, 44, 80, 0.35);
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+}
+
+
+/* ========================================
+   SLIDER HANDLE
+======================================== */
+
+.handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    var(--brand-blue-light),
+    var(--brand-blue-dark)
+  );
+
+  color: #ffffff;
+
+  box-shadow:
+    0 5px 25px rgba(16, 44, 80, 0.3),
+    0 0 0 6px rgba(255, 255, 255, 0.16);
+
+  transform: translate(-50%, -50%);
+
+  transition:
+    box-shadow 350ms ease,
+    scale 350ms ease;
+}
+
+.handle svg {
+  flex-shrink: 0;
+}
+
+
+/* ========================================
+   INTERACTIVE RANGE CONTROL
+======================================== */
+
+.range {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background: transparent;
+
+  opacity: 0;
+
+  cursor: ew-resize;
+
+  touch-action: pan-y;
+}
+
+.range::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 100%;
+
+  background: transparent;
+}
+
+.range::-webkit-slider-thumb {
+  width: 2px;
+  height: 100%;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  border: 0;
+  background: transparent;
+
+  cursor: ew-resize;
+}
+
+.range::-moz-range-track {
+  width: 100%;
+  height: 100%;
+
+  background: transparent;
+}
+
+.range::-moz-range-thumb {
+  width: 2px;
+  height: 100%;
+
+  border: 0;
+  background: transparent;
+
+  cursor: ew-resize;
+}
+
+.slider:has(.range:focus-visible) {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 4px;
+}
+
+
+/* ========================================
+   HOVER & ACTIVE EFFECTS
+======================================== */
+
+@media (hover: hover) {
+  .slider:hover .handle {
+    box-shadow:
+      0 5px 25px rgba(16, 44, 80, 0.4),
+      0 0 0 9px rgba(255, 255, 255, 0.22);
+  }
+}
+
+.slider:active .handle {
+  scale: 0.94;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .handle {
+    width: 47px;
+    height: 47px;
+  }
+
+  .imageLabel {
+    top: 12px;
+
+    padding: 8px 11px;
+
+    font-size: 9px;
+  }
+
+  .beforeLabel {
+    left: 12px;
+  }
+
+  .afterLabel {
+    right: 12px;
+  }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+  .slider {
+    aspect-ratio: 4 / 3;
+  }
+
+  .handle {
+    width: 44px;
+    height: 44px;
+
+    box-shadow:
+      0 4px 18px rgba(16, 44, 80, 0.3),
+      0 0 0 5px rgba(255, 255, 255, 0.15);
+  }
+
+  .handle svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .imageLabel {
+    top: 10px;
+
+    padding: 8px 10px;
+
+    font-size: 9px;
+  }
+
+  .beforeLabel {
+    left: 10px;
+  }
+
+  .afterLabel {
+    right: 10px;
+  }
+
+  .placeholder svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .placeholder span {
+    font-size: 10px;
+  }
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .handle {
+    transition: none;
+  }
+
+  .slider:active .handle {
+    scale: 1;
+  }
+}
