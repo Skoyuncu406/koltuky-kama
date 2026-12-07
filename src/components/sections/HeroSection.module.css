@@ -11,9 +11,6 @@
   flex-direction: column;
 
   width: 100%;
-
-  /* Mobile navbar: 80px + 1px border */
-
   min-height: calc(100svh - 81px);
 
   overflow: hidden;
@@ -103,6 +100,7 @@
 .eyebrow {
   display: flex;
   align-items: center;
+
   gap: 13px;
 
   margin-bottom: 28px;
@@ -113,6 +111,7 @@
   font-weight: 600;
   line-height: 1.7;
   letter-spacing: 0.17em;
+
   text-transform: uppercase;
 }
 
@@ -146,6 +145,7 @@
 
 .lineMask {
   display: block;
+
   overflow: hidden;
 
   padding-bottom: 0.045em;
@@ -189,13 +189,16 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
+
   gap: 14px;
 
   margin-top: 35px;
 }
 
 
-/* PRIMARY BUTTON */
+/* ========================================
+   PRIMARY BUTTON
+======================================== */
 
 .primaryButton {
   min-height: 56px;
@@ -207,6 +210,7 @@
 
   font-size: 14px;
   font-weight: 600;
+
   white-space: nowrap;
 }
 
@@ -215,7 +219,9 @@
 }
 
 
-/* SECONDARY BUTTON */
+/* ========================================
+   SECONDARY BUTTON
+======================================== */
 
 .secondaryButton {
   position: relative;
@@ -224,6 +230,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   gap: 11px;
 
   min-height: 56px;
@@ -238,11 +245,13 @@
   background: rgba(255, 255, 255, 0.35);
 
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 
   color: var(--brand-blue-dark);
 
   font-size: 14px;
   font-weight: 600;
+
   white-space: nowrap;
 
   transition:
@@ -263,19 +272,27 @@
   transform: translateX(-102%);
 
   transition:
-    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 500ms
+    cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .secondaryButton svg {
   flex-shrink: 0;
 
   transition:
-    transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 400ms
+    cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (hover: hover) {
+
+/* ========================================
+   BUTTON HOVER
+======================================== */
+
+@media (hover: hover) and (pointer: fine) {
   .secondaryButton:hover {
     color: #ffffff;
+
     border-color: var(--brand-blue);
   }
 
@@ -308,12 +325,14 @@
 
   padding-top: 18px;
 
-  border-top: 1px solid rgba(16, 44, 80, 0.13);
+  border-top:
+    1px solid rgba(16, 44, 80, 0.13);
 }
 
 .bottomBrand {
   display: flex;
   align-items: center;
+
   gap: 10px;
 
   color: var(--brand-blue-dark);
@@ -350,14 +369,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   gap: 10px;
 
   padding: 9px 14px;
 
-  border: 1px solid rgba(23, 74, 139, 0.18);
+  border:
+    1px solid rgba(23, 74, 139, 0.18);
+
   border-radius: 8px;
 
-  background: rgba(245, 247, 250, 0.65);
+  background:
+    rgba(245, 247, 250, 0.65);
 
   color: var(--brand-blue-dark);
 
@@ -365,6 +388,7 @@
   font-weight: 500;
 
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 
   transition:
     background-color 350ms ease,
@@ -375,9 +399,10 @@
   transition: transform 350ms ease;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .scrollButton:hover {
     background: var(--brand-blue);
+
     color: #ffffff;
   }
 
@@ -388,7 +413,7 @@
 
 
 /* ========================================
-   REALISTIC STEAM EFFECT
+   STEAM CONTAINER
 ======================================== */
 
 .steamContainer {
@@ -410,7 +435,22 @@
 }
 
 
-/* STEAM LAYERS */
+/* ========================================
+   DESKTOP / MOBILE STEAM VISIBILITY
+======================================== */
+
+.desktopSteam {
+  display: inline;
+}
+
+.mobileSteam {
+  display: none;
+}
+
+
+/* ========================================
+   DESKTOP STEAM LAYERS
+======================================== */
 
 .steamLayer {
   opacity: 0;
@@ -418,478 +458,15 @@
   transform-box: fill-box;
   transform-origin: center bottom;
 
-  will-change: transform, opacity;
-
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
-}
 
-
-/* STEAM LAYER 1 */
-
-.steamOne {
-  animation-name: steamRiseOne;
-  animation-duration: 7s;
-  animation-delay: -1s;
-}
-
-
-/* STEAM LAYER 2 */
-
-.steamTwo {
-  animation-name: steamRiseTwo;
-  animation-duration: 8s;
-  animation-delay: -4s;
-}
-
-
-/* STEAM LAYER 3 */
-
-.steamThree {
-  animation-name: steamRiseThree;
-  animation-duration: 9s;
-  animation-delay: -6s;
-}
-
-
-/* STEAM LAYER 4 */
-
-.steamFour {
-  animation-name: steamRiseFour;
-  animation-duration: 10s;
-  animation-delay: -8s;
+  animation-play-state: paused;
 }
 
 
 /* ========================================
-   STEAM KEYFRAMES
-======================================== */
-
-@keyframes steamRiseOne {
-  0% {
-    opacity: 0;
-
-    transform:
-      translate(0px, 18px)
-      scale(0.65, 0.55)
-      rotate(-3deg);
-  }
-
-  25% {
-    opacity: 0.48;
-  }
-
-  55% {
-    opacity: 0.38;
-
-    transform:
-      translate(-25px, -50px)
-      scale(1.05, 0.95)
-      rotate(5deg);
-  }
-
-  100% {
-    opacity: 0;
-
-    transform:
-      translate(-75px, -135px)
-      scale(1.6, 1.4)
-      rotate(-7deg);
-  }
-}
-
-
-@keyframes steamRiseTwo {
-  0% {
-    opacity: 0;
-
-    transform:
-      translate(15px, 12px)
-      scale(0.55, 0.65);
-  }
-
-  30% {
-    opacity: 0.42;
-  }
-
-  65% {
-    opacity: 0.3;
-
-    transform:
-      translate(20px, -65px)
-      scale(1.2, 1.1)
-      rotate(8deg);
-  }
-
-  100% {
-    opacity: 0;
-
-    transform:
-      translate(60px, -150px)
-      scale(1.7, 1.35)
-      rotate(12deg);
-  }
-}
-
-
-@keyframes steamRiseThree {
-  0% {
-    opacity: 0;
-
-    transform:
-      translate(-12px, 15px)
-      scale(0.5, 0.55);
-  }
-
-  25% {
-    opacity: 0.38;
-  }
-
-  60% {
-    opacity: 0.27;
-
-    transform:
-      translate(-50px, -70px)
-      scale(1.2, 1)
-      rotate(-8deg);
-  }
-
-  100% {
-    opacity: 0;
-
-    transform:
-      translate(-105px, -160px)
-      scale(1.75, 1.4)
-      rotate(-15deg);
-  }
-}
-
-
-@keyframes steamRiseFour {
-  0% {
-    opacity: 0;
-
-    transform:
-      translate(0px, 10px)
-      scale(0.55, 0.6);
-  }
-
-  30% {
-    opacity: 0.32;
-  }
-
-  70% {
-    opacity: 0.24;
-
-    transform:
-      translate(-10px, -90px)
-      scale(1.4, 1.15)
-      rotate(4deg);
-  }
-
-  100% {
-    opacity: 0;
-
-    transform:
-      translate(25px, -170px)
-      scale(1.9, 1.6)
-      rotate(9deg);
-  }
-}
-
-
-/* ========================================
-   DESKTOP RESPONSIVE
-======================================== */
-
-@media (min-width: 1280px) {
-  .hero {
-    /* Desktop navbar: 100px + 1px border */
-
-    min-height: calc(100svh - 101px);
-  }
-}
-
-
-/* ========================================
-   TABLET
-======================================== */
-
-@media (min-width: 768px) and (max-width: 1279px) {
-  .title {
-    font-size: clamp(46px, 5.2vw, 66px);
-  }
-
-  .content {
-    max-width: 680px;
-  }
-
-  .description {
-    max-width: 440px;
-  }
-
-  .overlay {
-    background: linear-gradient(
-      90deg,
-      rgba(245, 247, 250, 0.95) 0%,
-      rgba(245, 247, 250, 0.8) 28%,
-      rgba(245, 247, 250, 0.55) 48%,
-      rgba(245, 247, 250, 0.08) 85%,
-      transparent 100%
-    );
-  }
-}
-
-
-/* ========================================
-   MOBILE
-======================================== */
-
-@media (max-width: 767px) {
-  .container {
-    justify-content: flex-start;
-
-    padding-top: clamp(28px, 6svh, 65px);
-    padding-bottom: 80px;
-  }
-
-  .overlay {
-    background: linear-gradient(
-      180deg,
-      rgba(245, 247, 250, 0.98) 0%,
-      rgba(245, 247, 250, 0.91) 19%,
-      rgba(245, 247, 250, 0.78) 35%,
-      rgba(245, 247, 250, 0.38) 55%,
-      rgba(245, 247, 250, 0.03) 77%,
-      rgba(245, 247, 250, 0.1) 100%
-    );
-  }
-
-  .content {
-    max-width: 100%;
-  }
-
-  .eyebrow {
-    gap: 9px;
-
-    margin-bottom: 19px;
-
-    font-size: 9px;
-    letter-spacing: 0.12em;
-  }
-
-  .eyebrowLine {
-    width: 22px;
-  }
-
-  .title {
-    font-size: clamp(34px, 9vw, 58px);
-    font-weight: 750;
-    line-height: 1.15;
-    letter-spacing: -0.06em;
-  }
-
-  .description {
-    max-width: 390px;
-
-    margin-top: 19px;
-    padding-left: 13px;
-
-    font-size: 14px;
-    line-height: 1.75;
-  }
-
-  .actions {
-    gap: 10px;
-
-    margin-top: 24px;
-  }
-
-  .primaryButton,
-  .secondaryButton {
-    min-height: 48px;
-
-    padding: 12px 14px;
-
-    font-size: 12px;
-    gap: 9px;
-  }
-
-  .primaryButton svg,
-  .secondaryButton svg {
-    width: 17px;
-    height: 17px;
-  }
-
-  .bottom {
-    bottom: 18px;
-
-    padding-top: 12px;
-  }
-
-  .bottomBrand {
-    gap: 7px;
-    font-size: 10px;
-  }
-
-  .bottomDivider {
-    width: 12px;
-  }
-
-  .scrollButton {
-    gap: 7px;
-
-    padding: 8px 11px;
-
-    font-size: 11px;
-  }
-}
-
-
-/* ========================================
-   SMALL MOBILE SCREENS
-======================================== */
-
-@media (max-width: 374px) {
-  .title {
-    font-size: 31px;
-  }
-
-  .eyebrow {
-    margin-bottom: 15px;
-
-    font-size: 8px;
-    letter-spacing: 0.08em;
-  }
-
-  .description {
-    font-size: 13px;
-    line-height: 1.65;
-  }
-
-  .actions {
-    gap: 8px;
-  }
-
-  .primaryButton,
-  .secondaryButton {
-    padding: 11px 10px;
-
-    min-height: 45px;
-
-    font-size: 11px;
-    gap: 7px;
-  }
-
-  .bottomBrand {
-    font-size: 9px;
-  }
-}
-
-
-/* ========================================
-   SHORT SCREEN HEIGHT
-======================================== */
-
-@media (max-height: 760px) and (min-width: 768px) {
-  .container {
-    padding-top: 30px;
-    padding-bottom: 75px;
-  }
-
-  .title {
-    font-size: clamp(40px, 3.9vw, 70px);
-  }
-
-  .eyebrow {
-    margin-bottom: 17px;
-  }
-
-  .description {
-    margin-top: 18px;
-    line-height: 1.65;
-  }
-
-  .actions {
-    margin-top: 24px;
-  }
-
-  .bottom {
-    bottom: 17px;
-  }
-}
-
-
-@media (max-height: 680px) and (max-width: 767px) {
-  .container {
-    padding-top: 24px;
-  }
-
-  .eyebrow {
-    margin-bottom: 13px;
-  }
-
-  .description {
-    margin-top: 14px;
-    line-height: 1.6;
-  }
-
-  .actions {
-    margin-top: 18px;
-  }
-}
-
-
-/* ========================================
-   ACCESSIBILITY
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .steamLayer {
-    animation: none;
-    opacity: 0;
-    will-change: auto;
-  }
-
-  .primaryButton,
-  .secondaryButton,
-  .scrollButton,
-  .secondaryButton::before {
-    transition: none;
-  }
-}
-
-
-/* ========================================
-   ENHANCED PREMIUM STEAM EFFECT
-======================================== */
-
-.steamContainer {
-  position: absolute;
-  inset: 0;
-  z-index: -3;
-
-  overflow: hidden;
-
-  pointer-events: none;
-  user-select: none;
-}
-
-.steamLayer {
-  opacity: 0;
-
-  transform-box: fill-box;
-  transform-origin: center bottom;
-
-  will-change: transform, opacity;
-
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-
-
-/* ========================================
-   STEAM LAYER TIMING
+   DESKTOP STEAM TIMING
 ======================================== */
 
 .steamOne {
@@ -918,7 +495,7 @@
 
 
 /* ========================================
-   STEAM ANIMATION 01
+   DESKTOP STEAM ANIMATION 01
 ======================================== */
 
 @keyframes enhancedSteamOne {
@@ -960,7 +537,7 @@
 
 
 /* ========================================
-   STEAM ANIMATION 02
+   DESKTOP STEAM ANIMATION 02
 ======================================== */
 
 @keyframes enhancedSteamTwo {
@@ -1001,7 +578,7 @@
 
 
 /* ========================================
-   STEAM ANIMATION 03
+   DESKTOP STEAM ANIMATION 03
 ======================================== */
 
 @keyframes enhancedSteamThree {
@@ -1042,7 +619,7 @@
 
 
 /* ========================================
-   STEAM ANIMATION 04
+   DESKTOP STEAM ANIMATION 04
 ======================================== */
 
 @keyframes enhancedSteamFour {
@@ -1083,51 +660,481 @@
 
 
 /* ========================================
-   MOBILE STEAM OPTIMIZATION
+   LIGHTWEIGHT MOBILE STEAM
 ======================================== */
 
-@media (max-width: 767px) {
-  .steamContainer {
-    filter: brightness(1.08);
+.mobileSteamLayer {
+  opacity: 0;
+
+  transform-box: fill-box;
+  transform-origin: center bottom;
+
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+
+  animation-play-state: paused;
+}
+
+.mobileSteamOne {
+  animation-name: mobileSteamRiseOne;
+
+  animation-duration: 7s;
+  animation-delay: -2s;
+}
+
+.mobileSteamTwo {
+  animation-name: mobileSteamRiseTwo;
+
+  animation-duration: 9s;
+  animation-delay: -5s;
+}
+
+
+/* ========================================
+   MOBILE STEAM ANIMATION 01
+======================================== */
+
+@keyframes mobileSteamRiseOne {
+  0% {
+    opacity: 0;
+
+    transform:
+      translate(0px, 10px)
+      scale(0.7);
   }
 
-  .steamOne {
-    animation-duration: 5s;
+  25% {
+    opacity: 0.65;
   }
 
-  .steamTwo {
-    animation-duration: 6s;
+  55% {
+    opacity: 0.5;
+
+    transform:
+      translate(-20px, -50px)
+      scale(1.05);
   }
 
-  .steamThree {
-    animation-duration: 7s;
-  }
+  100% {
+    opacity: 0;
 
-  .steamFour {
-    animation-duration: 8s;
-  }
-
-  /*
-    Buharın mobil arka plan geçişinin
-    altında fazla soluk kalmasını önlüyoruz.
-    Hero metinleri üst katmanda kalmaya
-    devam edecek.
-  */
-
-  .steamContainer {
-    z-index: -1;
+    transform:
+      translate(-55px, -135px)
+      scale(1.45);
   }
 }
 
 
 /* ========================================
-   REDUCED MOTION
+   MOBILE STEAM ANIMATION 02
+======================================== */
+
+@keyframes mobileSteamRiseTwo {
+  0% {
+    opacity: 0;
+
+    transform:
+      translate(5px, 10px)
+      scale(0.65);
+  }
+
+  30% {
+    opacity: 0.55;
+  }
+
+  60% {
+    opacity: 0.4;
+
+    transform:
+      translate(20px, -65px)
+      scale(1.1);
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translate(50px, -145px)
+      scale(1.5);
+  }
+}
+
+
+/* ========================================
+   ANIMATION PERFORMANCE CONTROL
+======================================== */
+
+.hero[data-steam-active="true"] .steamLayer,
+.hero[data-steam-active="true"] .mobileSteamLayer {
+  animation-play-state: running;
+}
+
+
+/*
+  Kalıcı will-change kullanımından kaçınıyoruz.
+  Sadece görünür masaüstü katmanlarına
+  animasyon ipucu veriyoruz.
+*/
+
+@media (min-width: 1024px) {
+  .hero[data-steam-active="true"] .steamLayer {
+    will-change: transform, opacity;
+  }
+}
+
+
+/* ========================================
+   LIGHTWEIGHT TABLET / MOBILE EFFECTS
+======================================== */
+
+@media (max-width: 1023px) {
+  .desktopSteam {
+    display: none;
+  }
+
+  .desktopSteam .steamLayer {
+    animation: none;
+  }
+
+  .mobileSteam {
+    display: inline;
+  }
+
+  .steamContainer {
+    filter: none;
+  }
+
+  .secondaryButton {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    background:
+      rgba(255, 255, 255, 0.65);
+  }
+
+  .scrollButton {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    background:
+      rgba(245, 247, 250, 0.85);
+  }
+}
+
+
+/* ========================================
+   DISABLE UNUSED MOBILE ANIMATIONS
+======================================== */
+
+@media (min-width: 1024px) {
+  .mobileSteamLayer {
+    animation: none;
+  }
+}
+
+
+/* ========================================
+   DESKTOP RESPONSIVE
+======================================== */
+
+@media (min-width: 1280px) {
+  .hero {
+    min-height: calc(100svh - 101px);
+  }
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (min-width: 768px) and
+       (max-width: 1279px) {
+
+  .title {
+    font-size: clamp(46px, 5.2vw, 66px);
+  }
+
+  .content {
+    max-width: 680px;
+  }
+
+  .description {
+    max-width: 440px;
+  }
+
+  .overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(245, 247, 250, 0.95) 0%,
+      rgba(245, 247, 250, 0.8) 28%,
+      rgba(245, 247, 250, 0.55) 48%,
+      rgba(245, 247, 250, 0.08) 85%,
+      transparent 100%
+    );
+  }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+
+  .container {
+    justify-content: flex-start;
+
+    padding-top: clamp(28px, 6svh, 65px);
+    padding-bottom: 80px;
+  }
+
+
+  /* MOBILE BACKGROUND */
+
+  .overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(245, 247, 250, 0.98) 0%,
+      rgba(245, 247, 250, 0.91) 19%,
+      rgba(245, 247, 250, 0.78) 35%,
+      rgba(245, 247, 250, 0.38) 55%,
+      rgba(245, 247, 250, 0.03) 77%,
+      rgba(245, 247, 250, 0.1) 100%
+    );
+  }
+
+  .steamContainer {
+    z-index: -1;
+  }
+
+
+  /* MOBILE CONTENT */
+
+  .content {
+    max-width: 100%;
+  }
+
+  .eyebrow {
+    gap: 9px;
+
+    margin-bottom: 19px;
+
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  .eyebrowLine {
+    width: 22px;
+  }
+
+  .title {
+    font-size: clamp(34px, 9vw, 58px);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -0.06em;
+  }
+
+  .description {
+    max-width: 390px;
+
+    margin-top: 19px;
+    padding-left: 13px;
+
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+
+  /* MOBILE CTA BUTTONS */
+
+  .actions {
+    gap: 10px;
+
+    margin-top: 24px;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    min-height: 48px;
+
+    padding: 12px 14px;
+
+    font-size: 12px;
+
+    gap: 9px;
+  }
+
+  .primaryButton svg,
+  .secondaryButton svg {
+    width: 17px;
+    height: 17px;
+  }
+
+
+  /* MOBILE BOTTOM */
+
+  .bottom {
+    bottom: 18px;
+
+    padding-top: 12px;
+  }
+
+  .bottomBrand {
+    gap: 7px;
+
+    font-size: 10px;
+  }
+
+  .bottomDivider {
+    width: 12px;
+  }
+
+  .scrollButton {
+    gap: 7px;
+
+    padding: 8px 11px;
+
+    font-size: 11px;
+  }
+}
+
+
+/* ========================================
+   SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 374px) {
+
+  .title {
+    font-size: 31px;
+  }
+
+  .eyebrow {
+    margin-bottom: 15px;
+
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .description {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    padding: 11px 10px;
+
+    min-height: 45px;
+
+    font-size: 11px;
+
+    gap: 7px;
+  }
+
+  .bottomBrand {
+    font-size: 9px;
+  }
+}
+
+
+/* ========================================
+   SHORT DESKTOP / TABLET SCREENS
+======================================== */
+
+@media (max-height: 760px) and
+       (min-width: 768px) {
+
+  .container {
+    padding-top: 30px;
+    padding-bottom: 75px;
+  }
+
+  .title {
+    font-size: clamp(40px, 3.9vw, 70px);
+  }
+
+  .eyebrow {
+    margin-bottom: 17px;
+  }
+
+  .description {
+    margin-top: 18px;
+
+    line-height: 1.65;
+  }
+
+  .actions {
+    margin-top: 24px;
+  }
+
+  .bottom {
+    bottom: 17px;
+  }
+}
+
+
+/* ========================================
+   SHORT MOBILE SCREENS
+======================================== */
+
+@media (max-height: 680px) and
+       (max-width: 767px) {
+
+  .container {
+    padding-top: 24px;
+  }
+
+  .eyebrow {
+    margin-bottom: 13px;
+  }
+
+  .description {
+    margin-top: 14px;
+
+    line-height: 1.6;
+  }
+
+  .actions {
+    margin-top: 18px;
+  }
+}
+
+
+/* ========================================
+   REDUCED MOTION / ACCESSIBILITY
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .steamLayer {
+
+  .steamContainer {
+    display: none;
+  }
+
+  .steamLayer,
+  .mobileSteamLayer {
     animation: none;
+
     opacity: 0;
+
     will-change: auto;
+  }
+
+  .hero[data-steam-active="true"] .steamLayer {
+    will-change: auto;
+  }
+
+  .primaryButton,
+  .secondaryButton,
+  .scrollButton,
+  .secondaryButton::before,
+  .secondaryButton svg,
+  .scrollButton svg {
+    transition: none;
   }
 }

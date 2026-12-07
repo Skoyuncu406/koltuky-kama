@@ -30,7 +30,7 @@ export default function ServicesSection() {
       const media = gsap.matchMedia();
 
       media.add(
-        "(prefers-reduced-motion: no-preference)",
+        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
           gsap.from("[data-services-header]", {
             opacity: 0,

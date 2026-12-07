@@ -18,7 +18,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
    ABOUT IMAGE
 ======================================== */
 
-const ABOUT_IMAGE = "/images/about-cleaning.png";
+const ABOUT_IMAGE = "/images/about-cleaning.webp";
 
 /* ========================================
    ABOUT VALUES
@@ -42,7 +42,7 @@ export default function AboutSection() {
       const media = gsap.matchMedia();
 
       media.add(
-        "(prefers-reduced-motion: no-preference)",
+        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
           const timeline = gsap.timeline({
             scrollTrigger: {

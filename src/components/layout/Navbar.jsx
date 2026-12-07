@@ -3,14 +3,25 @@
 
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Phone } from "lucide-react";
-import { company, whatsappLink } from "@/data/company";
+
+import {
+  ArrowUpRight,
+  Phone,
+} from "lucide-react";
+
+import {
+  company,
+  whatsappLink,
+} from "@/data/company";
+
 import ServicesNav, {
   MobileServicesNav,
 } from "./ServicesNav";
+
 import WorksNav, {
   MobileWorksNav,
 } from "./WorksNav";
+
 
 /* ========================================
    NAVIGATION LINKS
@@ -39,11 +50,15 @@ const navigation = [
   },
 ];
 
+
 /* ========================================
    WHATSAPP ICON
 ======================================== */
 
-function WhatsAppIcon({ size = 20, className = "" }) {
+function WhatsAppIcon({
+  size = 20,
+  className = "",
+}) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -61,17 +76,21 @@ function WhatsAppIcon({ size = 20, className = "" }) {
   );
 }
 
+
 /* ========================================
-   ANIMATED PHONE ICON
+   OPTIMIZED PHONE ICON
 ======================================== */
 
-function AnimatedPhoneIcon({ mobile = false }) {
+function AnimatedPhoneIcon({
+  mobile = false,
+}) {
   return (
     <span
       className={`
         relative isolate
         inline-flex shrink-0
         items-center justify-center
+
         ${
           mobile
             ? "h-[29px] w-[29px] min-[375px]:h-[36px] min-[375px]:w-[36px]"
@@ -79,56 +98,94 @@ function AnimatedPhoneIcon({ mobile = false }) {
         }
       `}
     >
-      {/* ANIMATED BLUE RING */}
+
+      {/* ========================================
+          DESKTOP ANIMATED BLUE RING
+      ======================================== */}
+
+      {!mobile && (
+        <span
+          aria-hidden="true"
+          className="
+            pointer-events-none
+
+            absolute inset-0
+
+            rounded-full
+            border border-brand/60
+            bg-brand/15
+
+            motion-safe:animate-[ping_2.8s_ease-out_infinite]
+            motion-reduce:hidden
+          "
+        />
+      )}
+
+
+      {/* ========================================
+          PHONE ICON BACKGROUND
+      ======================================== */}
 
       <span
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute inset-0
-          rounded-full
-          border border-brand/60
-          bg-brand/15
-
-          motion-safe:animate-[ping_2.8s_ease-out_infinite]
-          motion-reduce:hidden
-        "
-      />
-
-      {/* PHONE ICON BACKGROUND */}
-
-      <span
-        className="
+        className={`
           relative z-10
+
           flex h-full w-full
           items-center justify-center
 
           rounded-full
           border border-brand/25
+
           bg-brand/5
           text-brand
 
-          transition-all duration-500
+          ${
+            mobile
+              ? `
+                transition-none
 
-          group-hover:-translate-y-0.5
-          group-hover:border-brand
-          group-hover:bg-brand
-          group-hover:text-white
-        "
+                active:bg-brand
+                active:text-white
+              `
+              : `
+                transition-[transform,background-color,border-color,color]
+                duration-300
+
+                group-hover:border-brand
+                group-hover:bg-brand
+                group-hover:text-white
+
+                motion-safe:group-hover:-translate-y-0.5
+
+                motion-reduce:transition-none
+              `
+          }
+        `}
       >
         <Phone
           size={mobile ? 15 : 17}
           strokeWidth={1.7}
           aria-hidden="true"
-          className="
-            transition-transform duration-500
-            group-hover:-rotate-12
-          "
+          className={`
+            ${
+              mobile
+                ? ""
+                : `
+                  transition-transform
+                  duration-300
+
+                  motion-safe:group-hover:-rotate-12
+
+                  motion-reduce:transition-none
+                `
+            }
+          `}
         />
       </span>
     </span>
   );
 }
+
 
 /* ========================================
    NAVBAR COMPONENT
@@ -136,64 +193,196 @@ function AnimatedPhoneIcon({ mobile = false }) {
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+
   const [menuOpen, setMenuOpen] = useState(false);
 
   const progressRef = useRef(null);
+
   const menuButtonRef = useRef(null);
 
+
   /* ========================================
-     SCROLL CONTROL & PROGRESS
+     OPTIMIZED SCROLL CONTROL & PROGRESS
   ======================================== */
 
   useEffect(() => {
     let frameId = null;
 
-    const updateScroll = () => {
-      const scrollTop = window.scrollY;
+    let maxScroll = 0;
 
-      const scrollHeight =
+    let dimensionsDirty = true;
+
+    let previousScrolled = null;
+
+    let previousProgress = -1;
+
+
+    /* ========================================
+       CALCULATE DOCUMENT DIMENSIONS
+    ======================================== */
+
+    const updateDimensions = () => {
+      maxScroll = Math.max(
+        0,
+
         document.documentElement.scrollHeight -
-        window.innerHeight;
+          window.innerHeight
+      );
+
+      dimensionsDirty = false;
+    };
+
+
+    /* ========================================
+       UPDATE SCROLL STATE
+    ======================================== */
+
+    const updateScroll = () => {
+      frameId = null;
+
+
+      /* RECALCULATE ONLY WHEN NECESSARY */
+
+      if (dimensionsDirty) {
+        updateDimensions();
+      }
+
+
+      /* CURRENT SCROLL POSITION */
+
+      const scrollTop = Math.max(
+        0,
+        window.scrollY
+      );
+
+
+      /* ========================================
+         NAVBAR SHRINK STATE
+      ======================================== */
+
+      const nextScrolled = scrollTop > 40;
+
+      if (nextScrolled !== previousScrolled) {
+        previousScrolled = nextScrolled;
+
+        setScrolled(nextScrolled);
+      }
+
+
+      /* ========================================
+         SCROLL PROGRESS CALCULATION
+      ======================================== */
 
       const progress =
-        scrollHeight > 0
+        maxScroll > 0
           ? Math.min(
               1,
-              Math.max(0, scrollTop / scrollHeight)
+              scrollTop / maxScroll
             )
           : 0;
 
-      setScrolled(scrollTop > 40);
 
-      if (progressRef.current) {
+      /* ========================================
+         UPDATE PROGRESS BAR
+      ======================================== */
+
+      if (
+        progressRef.current &&
+        progress !== previousProgress
+      ) {
         progressRef.current.style.transform =
           `scaleX(${progress})`;
-      }
 
-      frameId = null;
+        previousProgress = progress;
+      }
     };
+
+
+    /* ========================================
+       REQUEST ANIMATION FRAME
+    ======================================== */
+
+    const scheduleUpdate = () => {
+      if (frameId !== null) return;
+
+      frameId = window.requestAnimationFrame(
+        updateScroll
+      );
+    };
+
+
+    /* ========================================
+       SCROLL EVENT
+    ======================================== */
 
     const handleScroll = () => {
-      if (frameId === null) {
-        frameId = window.requestAnimationFrame(
-          updateScroll
-        );
-      }
+      scheduleUpdate();
     };
+
+
+    /* ========================================
+       RESIZE EVENT
+    ======================================== */
+
+    const handleResize = () => {
+      dimensionsDirty = true;
+
+      scheduleUpdate();
+    };
+
+
+    /* ========================================
+       INITIAL SCROLL UPDATE
+    ======================================== */
 
     updateScroll();
 
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
 
-    window.addEventListener("resize", handleScroll);
+    /* ========================================
+       EVENT LISTENERS
+    ======================================== */
 
-    const resizeObserver = new ResizeObserver(
-      handleScroll
+    window.addEventListener(
+      "scroll",
+      handleScroll,
+      {
+        passive: true,
+      }
     );
 
-    resizeObserver.observe(document.body);
+    window.addEventListener(
+      "resize",
+      handleResize,
+      {
+        passive: true,
+      }
+    );
+
+    window.addEventListener(
+      "load",
+      handleResize
+    );
+
+
+    /* ========================================
+       DOCUMENT RESIZE OBSERVER
+    ======================================== */
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(handleResize)
+        : null;
+
+    resizeObserver?.observe(document.body);
+
+    resizeObserver?.observe(
+      document.documentElement
+    );
+
+
+    /* ========================================
+       CLEANUP
+    ======================================== */
 
     return () => {
       window.removeEventListener(
@@ -203,10 +392,15 @@ export default function Navbar() {
 
       window.removeEventListener(
         "resize",
-        handleScroll
+        handleResize
       );
 
-      resizeObserver.disconnect();
+      window.removeEventListener(
+        "load",
+        handleResize
+      );
+
+      resizeObserver?.disconnect();
 
       if (frameId !== null) {
         window.cancelAnimationFrame(frameId);
@@ -214,31 +408,64 @@ export default function Navbar() {
     };
   }, []);
 
+
   /* ========================================
      MOBILE MENU CONTROL
   ======================================== */
 
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 1280) {
+    const desktopMedia = window.matchMedia(
+      "(min-width: 1280px)"
+    );
+
+
+    /* CLOSE MOBILE MENU ON DESKTOP */
+
+    const handleDesktopChange = () => {
+      if (desktopMedia.matches) {
         setMenuOpen(false);
       }
     };
 
+
+    /* CLOSE WITH ESCAPE KEY */
+
     const handleEscape = (event) => {
-      if (event.key === "Escape" && menuOpen) {
+      if (
+        event.key === "Escape" &&
+        menuOpen
+      ) {
         setMenuOpen(false);
+
         menuButtonRef.current?.focus();
       }
     };
 
-    window.addEventListener("resize", handleResize);
-    window.addEventListener("keydown", handleEscape);
+
+    /* INITIAL BREAKPOINT CHECK */
+
+    handleDesktopChange();
+
+
+    /* EVENT LISTENERS */
+
+    desktopMedia.addEventListener(
+      "change",
+      handleDesktopChange
+    );
+
+    window.addEventListener(
+      "keydown",
+      handleEscape
+    );
+
+
+    /* CLEANUP */
 
     return () => {
-      window.removeEventListener(
-        "resize",
-        handleResize
+      desktopMedia.removeEventListener(
+        "change",
+        handleDesktopChange
       );
 
       window.removeEventListener(
@@ -248,6 +475,7 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
+
   /* ========================================
      RENDER
   ======================================== */
@@ -256,79 +484,105 @@ export default function Navbar() {
     <header
       className={`
         sticky top-0 z-50 w-full
-        border-b border-brand/10
-        backdrop-blur-xl
 
-        transition-[background-color,box-shadow]
-        duration-500
+        border-b border-brand/10
+
+        backdrop-blur-none
+        xl:backdrop-blur-xl
+
+        transition-colors duration-150
+
+        xl:transition-[background-color,box-shadow]
+        xl:duration-500
+
+        motion-reduce:transition-none
 
         ${
           scrolled || menuOpen
-            ? "bg-[#f5f7fa]/95 shadow-[0_5px_30px_rgba(16,44,80,0.04)]"
-            : "bg-[#e8ecf1]/65"
+            ? `
+              bg-[#f5f7fa]
+
+              xl:bg-[#f5f7fa]/95
+
+              xl:shadow-[0_5px_30px_rgba(16,44,80,0.04)]
+            `
+            : `
+              bg-[#e8ecf1]
+
+              xl:bg-[#e8ecf1]/65
+            `
         }
       `}
     >
 
-{/* ========================================
-    PREMIUM SCROLL PROGRESS BAR
-======================================== */}
+      {/* ========================================
+          OPTIMIZED PREMIUM SCROLL PROGRESS BAR
+      ======================================== */}
 
-<div
-  aria-hidden="true"
-  className="
-    pointer-events-none
-    absolute left-0 top-0 z-[60]
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none
 
-    h-[6px] w-full
-    overflow-hidden
-  "
->
-  <div
-    ref={progressRef}
-    style={{
-      transform: "scaleX(0)",
-    }}
-    className="
-      relative
-      h-full w-full
-      origin-left
+          absolute left-0 top-0 z-[60]
 
-      bg-linear-to-r
-      from-[#102c50]
-      via-[#174a8b]
-      to-[#60a5fa]
+          h-[6px] w-full
 
-      shadow-[0_0_15px_rgba(37,99,235,0.55)]
+          overflow-hidden
+        "
+      >
+        <div
+          ref={progressRef}
+          style={{
+            transform: "scaleX(0)",
+          }}
+          className="
+            relative
 
-      will-change-transform
-    "
-  >
-    {/* PREMIUM LIGHT REFLECTION */}
+            h-full w-full
 
-    <span
-      className="
-        absolute left-0 right-0 top-0
-        h-[1px]
+            origin-left
 
-        bg-white/40
-      "
-    />
+            bg-linear-to-r
+            from-[#102c50]
+            via-[#174a8b]
+            to-[#60a5fa]
 
-    {/* PROGRESS END GLOW */}
+            xl:shadow-[0_0_15px_rgba(37,99,235,0.55)]
 
-    <span
-      className="
-        absolute right-0 top-0
-        h-full w-[8px]
+            will-change-transform
+          "
+        >
 
-        bg-[#93c5fd]
+          {/* PREMIUM LIGHT REFLECTION */}
 
-        shadow-[0_0_12px_3px_rgba(96,165,250,0.65)]
-      "
-    />
-  </div>
-</div>
+          <span
+            className="
+              absolute left-0 right-0 top-0
+
+              h-[1px]
+
+              bg-white/40
+            "
+          />
+
+
+          {/* PROGRESS END GLOW */}
+
+          <span
+            className="
+              absolute right-0 top-0
+
+              h-full w-[8px]
+
+              bg-[#93c5fd]
+
+              xl:shadow-[0_0_12px_3px_rgba(96,165,250,0.65)]
+            "
+          />
+        </div>
+      </div>
+
 
       {/* ========================================
           NAVBAR CONTAINER
@@ -337,11 +591,19 @@ export default function Navbar() {
       <div
         className={`
           site-container
+
           flex items-center justify-between
 
-          gap-2 sm:gap-4 2xl:gap-8
+          gap-2
+          sm:gap-4
+          2xl:gap-8
 
-          transition-[height] duration-500
+          transition-[height]
+
+          duration-150
+          xl:duration-500
+
+          motion-reduce:transition-none
 
           ${
             scrolled
@@ -350,6 +612,7 @@ export default function Navbar() {
           }
         `}
       >
+
         {/* ========================================
             BRAND LOGO
         ======================================== */}
@@ -360,18 +623,25 @@ export default function Navbar() {
           onClick={() => setMenuOpen(false)}
           className="
             group inline-flex shrink-0
+
             flex-col items-start
           "
         >
           <span
             className={`
               font-heading font-extrabold
+
               leading-[0.82]
               tracking-[-0.085em]
+
               text-brand
 
               transition-[font-size,color]
-              duration-500
+
+              duration-150
+              xl:duration-500
+
+              motion-reduce:transition-none
 
               group-hover:text-brand-dark
 
@@ -388,9 +658,13 @@ export default function Navbar() {
           <span
             className="
               mt-[8px] pl-[3px]
-              text-[9px] font-semibold
+
+              text-[9px]
+              font-semibold
+
               leading-none
               tracking-[0.37em]
+
               text-brand
             "
           >
@@ -399,53 +673,79 @@ export default function Navbar() {
         </Link>
 
 
-{/* ========================================
-    DESKTOP NAVIGATION
-======================================== */}
+        {/* ========================================
+            DESKTOP NAVIGATION
+        ======================================== */}
 
-<nav
-  aria-label="Ana navigasyon"
-  className="
-    hidden flex-1 items-center
-    justify-center
+        <nav
+          aria-label="Ana navigasyon"
+          className="
+            hidden flex-1 items-center
 
-    gap-5 xl:flex 2xl:gap-9
-  "
->
-  {navigation.map((item) => {
-    /* SERVICES DROPDOWN */
+            justify-center
 
-    if (item.href === "/#hizmetlerimiz") {
-      return (
-        <ServicesNav key={item.href} />
-      );
-    }
+            gap-5
 
-    /* BEFORE & AFTER DROPDOWN */
+            xl:flex
+            2xl:gap-9
+          "
+        >
+          {navigation.map((item) => {
 
-    if (item.href === "/#oncesi-sonrasi") {
-      return (
-        <WorksNav key={item.href} />
-      );
-    }
+            /* ========================================
+               SERVICES DROPDOWN
+            ======================================== */
 
-    /* STANDARD NAVIGATION LINKS */
+            if (
+              item.href === "/#hizmetlerimiz"
+            ) {
+              return (
+                <ServicesNav
+                  key={item.href}
+                />
+              );
+            }
 
-    return (
-      <Link
-        key={item.href}
-        href={item.href}
-        className="
-          nav-link whitespace-nowrap
-          text-[13px] font-medium
-          2xl:text-[14px]
-        "
-      >
-        {item.label}
-      </Link>
-    );
-  })}
-</nav>
+
+            /* ========================================
+               BEFORE & AFTER DROPDOWN
+            ======================================== */
+
+            if (
+              item.href === "/#oncesi-sonrasi"
+            ) {
+              return (
+                <WorksNav
+                  key={item.href}
+                />
+              );
+            }
+
+
+            /* ========================================
+               STANDARD NAVIGATION LINKS
+            ======================================== */
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="
+                  nav-link
+
+                  whitespace-nowrap
+
+                  text-[13px]
+                  font-medium
+
+                  2xl:text-[14px]
+                "
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
 
 
         {/* ========================================
@@ -455,16 +755,24 @@ export default function Navbar() {
         <div
           className="
             hidden shrink-0 items-center
-            gap-4 xl:flex 2xl:gap-6
+
+            gap-4
+
+            xl:flex
+            2xl:gap-6
           "
         >
-          {/* DESKTOP PHONE BUTTON */}
+
+          {/* ========================================
+              DESKTOP PHONE BUTTON
+          ======================================== */}
 
           <a
             href={company.phoneHref}
             aria-label={`Aras Temizlik'i ara: ${company.phone}`}
             className="
               group inline-flex shrink-0
+
               items-center gap-2.5
             "
           >
@@ -473,32 +781,50 @@ export default function Navbar() {
             <span
               className="
                 whitespace-nowrap
-                text-[13px] font-semibold
+
+                text-[13px]
+                font-semibold
+
                 tracking-[-0.02em]
+
                 text-brand-dark
 
-                transition-colors duration-300
+                transition-colors
+                duration-300
 
                 group-hover:text-brand
+
                 2xl:text-[14px]
+
+                motion-reduce:transition-none
               "
             >
               {company.phone}
             </span>
           </a>
 
-          {/* SEPARATOR */}
+
+          {/* ========================================
+              DESKTOP SEPARATOR
+          ======================================== */}
 
           <span
             aria-hidden="true"
             className="
-              hidden h-8 w-px
+              hidden
+
+              h-8 w-px
+
               bg-brand/15
+
               2xl:block
             "
           />
 
-          {/* DESKTOP WHATSAPP BUTTON */}
+
+          {/* ========================================
+              DESKTOP WHATSAPP BUTTON
+          ======================================== */}
 
           <a
             href={whatsappLink}
@@ -507,19 +833,29 @@ export default function Navbar() {
             aria-label="WhatsApp üzerinden teklif al"
             className="
               premium-button
+
               group whitespace-nowrap
+
               rounded-[10px]
+
               text-[13px]
+
               2xl:text-[14px]
             "
           >
-            <span className="inline-flex items-center gap-2.5">
+            <span
+              className="
+                inline-flex items-center gap-2.5
+              "
+            >
               <WhatsAppIcon
                 size={19}
                 className="shrink-0"
               />
 
-              <span>Teklif Al</span>
+              <span>
+                Teklif Al
+              </span>
             </span>
 
             <ArrowUpRight
@@ -530,6 +866,7 @@ export default function Navbar() {
           </a>
         </div>
 
+
         {/* ========================================
             MOBILE ACTIONS
         ======================================== */}
@@ -537,19 +874,32 @@ export default function Navbar() {
         <div
           className="
             flex shrink-0 items-center
-            gap-2 min-[375px]:gap-3
-            sm:gap-5 xl:hidden
+
+            gap-2
+
+            min-[375px]:gap-3
+
+            sm:gap-5
+
+            xl:hidden
           "
         >
-          {/* MOBILE PHONE BUTTON & NUMBER */}
+
+          {/* ========================================
+              MOBILE PHONE BUTTON & NUMBER
+          ======================================== */}
 
           <a
             href={company.phoneHref}
             aria-label={`Aras Temizlik'i ara: ${company.phone}`}
             className="
               group inline-flex shrink-0
+
               min-h-11 items-center
-              gap-1.5 min-[375px]:gap-2
+
+              gap-1.5
+
+              min-[375px]:gap-2
             "
           >
             <AnimatedPhoneIcon mobile />
@@ -557,24 +907,27 @@ export default function Navbar() {
             <span
               className="
                 whitespace-nowrap
+
                 text-[11px]
+
                 min-[375px]:text-[12px]
                 sm:text-[14px]
 
                 font-semibold
+
                 tracking-[-0.035em]
+
                 text-brand-dark
-
-                transition-colors duration-300
-
-                group-hover:text-brand
               "
             >
               {company.phone}
             </span>
           </a>
 
-          {/* MOBILE MENU BUTTON */}
+
+          {/* ========================================
+              MOBILE MENU BUTTON
+          ======================================== */}
 
           <button
             ref={menuButtonRef}
@@ -587,26 +940,42 @@ export default function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() =>
-              setMenuOpen((previous) => !previous)
+              setMenuOpen(
+                (previous) => !previous
+              )
             }
             className="
               relative flex
-              h-11 w-8 min-[375px]:w-9
+
+              h-11 w-8
+
+              min-[375px]:w-9
+
               shrink-0
 
               flex-col items-end
               justify-center
 
               gap-[7px]
+
               text-brand
             "
           >
+
+            {/* HAMBURGER LINE ONE */}
+
             <span
               className={`
-                block h-[1.5px] w-7
+                block
+
+                h-[1.5px] w-7
+
                 bg-current
 
-                transition-transform duration-300
+                transition-transform
+                duration-200
+
+                motion-reduce:transition-none
 
                 ${
                   menuOpen
@@ -616,12 +985,21 @@ export default function Navbar() {
               `}
             />
 
+
+            {/* HAMBURGER LINE TWO */}
+
             <span
               className={`
-                block h-[1.5px]
+                block
+
+                h-[1.5px]
+
                 bg-current
 
-                transition-all duration-300
+                transition-[width,transform]
+                duration-200
+
+                motion-reduce:transition-none
 
                 ${
                   menuOpen
@@ -634,6 +1012,7 @@ export default function Navbar() {
         </div>
       </div>
 
+
       {/* ========================================
           MOBILE NAVIGATION
       ======================================== */}
@@ -643,15 +1022,19 @@ export default function Navbar() {
         hidden={!menuOpen}
         className="
           absolute left-0 top-full
+
           w-full
 
           max-h-[calc(100dvh-80px)]
+
           overflow-y-auto
+          overscroll-contain
 
           border-b border-brand/15
+
           bg-[#f5f7fa]
 
-          shadow-[0_20px_40px_rgba(16,44,80,0.08)]
+          shadow-[0_10px_20px_rgba(16,44,80,0.06)]
 
           xl:hidden
         "
@@ -660,110 +1043,208 @@ export default function Navbar() {
           <div
             className="
               site-container
+
               mobile-menu-enter
+
+              motion-reduce:animate-none
+
               pb-8 pt-5
             "
           >
-           {/* MOBILE LINKS */}
 
-<nav
-  aria-label="Mobil navigasyon"
-  className="flex flex-col"
->
-  {navigation.map((item, index) => {
-    if (item.href === "/#hizmetlerimiz") {
-      return (
-        <MobileServicesNav
-          key={item.href}
-          index={index}
-          onNavigate={() => setMenuOpen(false)}
-        />
-      );
-    }
+            {/* ========================================
+                MOBILE NAVIGATION LINKS
+            ======================================== */}
 
-    if (item.href === "/#oncesi-sonrasi") {
-      return (
-        <MobileWorksNav
-          key={item.href}
-          index={index}
-          onNavigate={() => setMenuOpen(false)}
-        />
-      );
-    }
+            <nav
+              aria-label="Mobil navigasyon"
+              className="flex flex-col"
+            >
+              {navigation.map(
+                (item, index) => {
 
-    return (
-      <Link
-        key={item.href}
-        href={item.href}
-        onClick={() => setMenuOpen(false)}
-        className="
-          group flex items-center
-          justify-between gap-4
-          border-b border-brand/10
-          py-4 text-brand-dark
+                  /* ========================================
+                     MOBILE SERVICES DROPDOWN
+                  ======================================== */
 
-          transition-colors duration-300
+                  if (
+                    item.href === "/#hizmetlerimiz"
+                  ) {
+                    return (
+                      <MobileServicesNav
+                        key={item.href}
+                        index={index}
+                        onNavigate={() =>
+                          setMenuOpen(false)
+                        }
+                      />
+                    );
+                  }
 
-          hover:text-brand
-        "
-      >
-        <div className="flex items-center gap-4">
-          <span className="text-[10px] font-medium text-muted">
-            {String(index + 1).padStart(2, "0")}
-          </span>
 
-          <span
-            className="
-              font-heading
-              text-[19px] font-medium
-              tracking-[-0.04em]
-            "
-          >
-            {item.label}
-          </span>
-        </div>
+                  /* ========================================
+                     MOBILE BEFORE & AFTER DROPDOWN
+                  ======================================== */
 
-        <ArrowUpRight
-          size={17}
-          strokeWidth={1.5}
-          aria-hidden="true"
-          className="
-            shrink-0
-            transition-transform duration-300
-            group-hover:translate-x-1
-            group-hover:-translate-y-1
-          "
-        />
-      </Link>
-    );
-  })}
-</nav>
+                  if (
+                    item.href === "/#oncesi-sonrasi"
+                  ) {
+                    return (
+                      <MobileWorksNav
+                        key={item.href}
+                        index={index}
+                        onNavigate={() =>
+                          setMenuOpen(false)
+                        }
+                      />
+                    );
+                  }
+
+
+                  /* ========================================
+                     STANDARD MOBILE LINKS
+                  ======================================== */
+
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() =>
+                        setMenuOpen(false)
+                      }
+                      className="
+                        group flex items-center
+
+                        justify-between gap-4
+
+                        border-b border-brand/10
+
+                        py-4
+
+                        text-brand-dark
+
+                        transition-colors
+                        duration-200
+
+                        hover:text-brand
+
+                        motion-reduce:transition-none
+                      "
+                    >
+                      <div
+                        className="
+                          flex min-w-0
+                          items-center gap-4
+                        "
+                      >
+
+                        {/* LINK NUMBER */}
+
+                        <span
+                          className="
+                            shrink-0
+
+                            text-[10px]
+                            font-medium
+
+                            text-muted
+                          "
+                        >
+                          {String(
+                            index + 1
+                          ).padStart(2, "0")}
+                        </span>
+
+
+                        {/* LINK TITLE */}
+
+                        <span
+                          className="
+                            font-heading
+
+                            text-[19px]
+                            font-medium
+
+                            tracking-[-0.04em]
+                          "
+                        >
+                          {item.label}
+                        </span>
+                      </div>
+
+
+                      {/* LINK ARROW */}
+
+                      <ArrowUpRight
+                        size={17}
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                        className="
+                          shrink-0
+
+                          transition-transform
+                          duration-200
+
+                          motion-safe:group-hover:translate-x-1
+                          motion-safe:group-hover:-translate-y-1
+
+                          motion-reduce:transition-none
+                        "
+                      />
+                    </Link>
+                  );
+                }
+              )}
+            </nav>
+
+
             {/* ========================================
                 MOBILE CONTACT
             ======================================== */}
 
-            <div className="mt-8 flex flex-col gap-5">
-              {/* MOBILE WHATSAPP BUTTON */}
+            <div
+              className="
+                mt-8
+
+                flex flex-col gap-5
+              "
+            >
+
+              {/* ========================================
+                  MOBILE WHATSAPP BUTTON
+              ======================================== */}
 
               <a
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp üzerinden teklif al"
-                onClick={() => setMenuOpen(false)}
+                onClick={() =>
+                  setMenuOpen(false)
+                }
                 className="
                   premium-button
-                  group w-full justify-between!
+
+                  group w-full
+
+                  justify-between!
+
                   rounded-[10px]
                 "
               >
-                <span className="inline-flex items-center gap-3">
+                <span
+                  className="
+                    inline-flex items-center gap-3
+                  "
+                >
                   <WhatsAppIcon
                     size={21}
                     className="shrink-0"
                   />
 
-                  <span>Hemen Teklif Al</span>
+                  <span>
+                    Hemen Teklif Al
+                  </span>
                 </span>
 
                 <ArrowUpRight
@@ -773,9 +1254,18 @@ export default function Navbar() {
                 />
               </a>
 
-              {/* COMPANY ADDRESS */}
 
-              <p className="text-[12px] text-muted">
+              {/* ========================================
+                  COMPANY ADDRESS
+              ======================================== */}
+
+              <p
+                className="
+                  text-[12px]
+
+                  text-muted
+                "
+              >
                 {company.address}
               </p>
             </div>

@@ -14,7 +14,7 @@ export const services = [
 
     title: "Koltuk Yıkama",
 
-    image: "/images/services/koltuk-yikama.png",
+    image: "/images/services/koltuk-yikama.webp",
 
     shortDescription:
       "Koltuklarınızda yeniden temizliği, konforu ve ferahlığı hissedin.",
@@ -40,7 +40,7 @@ export const services = [
 
     title: "Halı Yıkama",
 
-    image: "/images/services/hali-yikama.png",
+    image: "/images/services/hali-yikama.webp",
 
     shortDescription:
       "Halılarınızın dokusuna ve renklerine özen gösteren temizlik.",
@@ -66,7 +66,7 @@ export const services = [
 
     title: "Buharlı Koltuk Yıkama",
 
-    image: "/images/services/buharli-koltuk-yikama.png",
+    image: "/images/services/buharli-koltuk-yikama.webp",
 
     shortDescription: "Buharın gücüyle koltuklarınızda derinlemesine temizlik.",
 
@@ -91,7 +91,7 @@ export const services = [
 
     title: "Araç Koltuğu Yıkama",
 
-    image: "/images/services/arac-koltugu-yikama.png",
+    image: "/images/services/arac-koltugu-yikama.webp",
 
     shortDescription:
       "Aracınızın koltuklarında temiz ve ferah bir yolculuk deneyimi.",
@@ -117,7 +117,7 @@ export const services = [
 
     title: "Ofis ve İşletme Koltuğu Yıkama",
 
-    image: "/images/services/ofis-ve-isletme-koltugu-yikama.png",
+    image: "/images/services/ofis-ve-isletme-koltugu-yikama.webp",
 
     shortDescription:
       "Çalışma alanlarınız için özenli ve profesyonel koltuk temizliği.",
@@ -143,7 +143,7 @@ export const services = [
 
     title: "Araç İçi Detaylı Temizlik",
 
-    image: "/images/services/arac-ici-detayli-temizlik.png",
+    image: "/images/services/arac-ici-detayli-temizlik.webp",
 
     shortDescription:
       "Aracınızın iç mekânına hak ettiği temizliği ve özeni gösteriyoruz.",
@@ -169,7 +169,7 @@ export const services = [
 
     title: "Yatak ve Baza Yıkama",
 
-    image: "/images/services/yatak-ve-baza-yikama.png",
+    image: "/images/services/yatak-ve-baza-yikama.webp",
 
     shortDescription: "Dinlenme alanlarınızda daha temiz ve ferah bir ortam.",
 
@@ -194,7 +194,7 @@ export const services = [
 
     title: "Stor ve Zebra Perde Yıkama",
 
-    image: "/images/services/stor-ve-zebra-perde-yikama.png",
+    image: "/images/services/stor-ve-zebra-perde-yikama.webp",
 
     shortDescription: "Perdelerinizde temiz ve aydınlık bir görünüm.",
 
@@ -220,7 +220,7 @@ export const services = [
 
     title: "Bebek Arabası, Puset ve Mama Sandalyesi Temizliği",
 
-    image: "/images/services/bebek-arabasi-puset-temizligi.png",
+    image: "/images/services/bebek-arabasi-puset-temizligi.webp",
 
     shortDescription:
       "Miniklerin günlük kullanım eşyalarına özel özenli temizlik.",

@@ -30,7 +30,7 @@ export default function BeforeAfterSection() {
       const media = gsap.matchMedia();
 
       media.add(
-        "(prefers-reduced-motion: no-preference)",
+        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
           /* HEADER ANIMATION */
 

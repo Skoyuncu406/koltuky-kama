@@ -1,18 +1,27 @@
 
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { ArrowUpRight, ArrowDown, Phone } from "lucide-react";
+
+import {
+  ArrowUpRight,
+  ArrowDown,
+  Phone,
+} from "lucide-react";
 
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
-import { company, whatsappLink } from "@/data/company";
+import {
+  company,
+  whatsappLink,
+} from "@/data/company";
 
 import styles from "./HeroSection.module.css";
 
 gsap.registerPlugin(useGSAP);
+
 
 /* ========================================
    WHATSAPP ICON
@@ -35,8 +44,64 @@ function WhatsAppIcon({ size = 21 }) {
   );
 }
 
+
 /* ========================================
-   REALISTIC STEAM EFFECT
+   DESKTOP STEAM CONFIGURATION
+======================================== */
+
+const desktopSteamPaths = [
+  {
+    className: styles.steamOne,
+
+    path: `
+      M 0 0
+      C -35 -45, 30 -75, -10 -120
+      C -50 -170, -30 -210, -65 -290
+    `,
+
+    width: 65,
+  },
+
+  {
+    className: styles.steamTwo,
+
+    path: `
+      M 0 0
+      C 40 -45, -25 -95, 20 -135
+      C 65 -185, 15 -230, 45 -300
+    `,
+
+    width: 80,
+  },
+
+  {
+    className: styles.steamThree,
+
+    path: `
+      M -15 0
+      C -60 -65, 20 -110, -40 -155
+      C -90 -205, -40 -250, -95 -295
+    `,
+
+    width: 55,
+  },
+
+  {
+    className: styles.steamFour,
+
+    path: `
+      M 20 0
+      C -10 -50, 65 -80, 30 -140
+      C -10 -190, 65 -245, 15 -300
+    `,
+
+    width: 90,
+  },
+];
+
+
+/* ========================================
+   OPTIMIZED STEAM EFFECT
 ======================================== */
 
 function SteamEffect() {
@@ -50,163 +115,227 @@ function SteamEffect() {
         viewBox="0 0 1672 941"
         preserveAspectRatio="xMaxYMid slice"
         xmlns="http://www.w3.org/2000/svg"
+        focusable="false"
       >
         <defs>
-          {/* STEAM GRADIENT */}
-<linearGradient
-  id="arasSteamGradient"
-  x1="0"
-  y1="0"
-  x2="0"
-  y2="-340"
-  gradientUnits="userSpaceOnUse"
->
-  <stop
-    offset="0%"
-    stopColor="#ffffff"
-    stopOpacity="0.35"
-  />
 
-  <stop
-    offset="20%"
-    stopColor="#ffffff"
-    stopOpacity="1"
-  />
+          {/* DESKTOP STEAM GRADIENT */}
 
-  <stop
-    offset="45%"
-    stopColor="#ffffff"
-    stopOpacity="0.85"
-  />
+          <linearGradient
+            id="arasSteamGradient"
+            x1="0"
+            y1="0"
+            x2="0"
+            y2="-340"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop
+              offset="0%"
+              stopColor="#ffffff"
+              stopOpacity="0.35"
+            />
 
-  <stop
-    offset="75%"
-    stopColor="#ffffff"
-    stopOpacity="0.45"
-  />
+            <stop
+              offset="20%"
+              stopColor="#ffffff"
+              stopOpacity="1"
+            />
 
-  <stop
-    offset="100%"
-    stopColor="#ffffff"
-    stopOpacity="0"
-  />
-</linearGradient>
+            <stop
+              offset="45%"
+              stopColor="#ffffff"
+              stopOpacity="0.85"
+            />
 
-          {/* ORGANIC STEAM TEXTURE */}
+            <stop
+              offset="75%"
+              stopColor="#ffffff"
+              stopOpacity="0.45"
+            />
 
-       <filter
-  id="arasSteamFilter"
-  x="-100%"
-  y="-100%"
-  width="300%"
-  height="300%"
-  colorInterpolationFilters="sRGB"
->
-  <feTurbulence
-    type="fractalNoise"
-    baseFrequency="0.009 0.018"
-    numOctaves="3"
-    seed="8"
-    result="noise"
-  />
+            <stop
+              offset="100%"
+              stopColor="#ffffff"
+              stopOpacity="0"
+            />
+          </linearGradient>
 
-  <feDisplacementMap
-    in="SourceGraphic"
-    in2="noise"
-    scale="65"
-    xChannelSelector="R"
-    yChannelSelector="G"
-  />
 
-  <feGaussianBlur stdDeviation="5" />
-</filter>
+          {/* DESKTOP ORGANIC STEAM FILTER */}
+
+          <filter
+            id="arasSteamFilter"
+            x="-100%"
+            y="-100%"
+            width="300%"
+            height="300%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.009 0.018"
+              numOctaves="3"
+              seed="8"
+              result="noise"
+            />
+
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="noise"
+              scale="65"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+
+            <feGaussianBlur stdDeviation="5" />
+          </filter>
+
+
+          {/* LIGHTWEIGHT MOBILE STEAM */}
+
+          <radialGradient
+            id="arasMobileSteam"
+            cx="50%"
+            cy="50%"
+            r="50%"
+          >
+            <stop
+              offset="0%"
+              stopColor="#ffffff"
+              stopOpacity="0.85"
+            />
+
+            <stop
+              offset="35%"
+              stopColor="#ffffff"
+              stopOpacity="0.55"
+            />
+
+            <stop
+              offset="65%"
+              stopColor="#ffffff"
+              stopOpacity="0.22"
+            />
+
+            <stop
+              offset="100%"
+              stopColor="#ffffff"
+              stopOpacity="0"
+            />
+          </radialGradient>
         </defs>
 
-        {/* STEAM SOURCE POSITION */}
 
-        <g transform="translate(1290 655)">
+        {/* ========================================
+            DESKTOP STEAM - FOUR LAYERS
+        ======================================== */}
 
-          {/* STEAM LAYER 1 */}
-
-          <g
-            className={`${styles.steamLayer} ${styles.steamOne}`}
-          >
-            <path
-              d="
-                M 0 0
-                C -35 -45, 30 -75, -10 -120
-                C -50 -170, -30 -210, -65 -290
-              "
-              fill="none"
-              stroke="url(#arasSteamGradient)"
-              strokeWidth="65"
-              strokeLinecap="round"
-              filter="url(#arasSteamFilter)"
-            />
+        <g className={styles.desktopSteam}>
+          <g transform="translate(1290 655)">
+            {desktopSteamPaths.map(
+              (item, index) => (
+                <g
+                  key={index}
+                  className={`
+                    ${styles.steamLayer}
+                    ${item.className}
+                  `}
+                >
+                  <path
+                    d={item.path}
+                    fill="none"
+                    stroke="url(#arasSteamGradient)"
+                    strokeWidth={item.width}
+                    strokeLinecap="round"
+                    filter="url(#arasSteamFilter)"
+                  />
+                </g>
+              )
+            )}
           </g>
+        </g>
 
-          {/* STEAM LAYER 2 */}
 
-          <g
-            className={`${styles.steamLayer} ${styles.steamTwo}`}
-          >
-            <path
-              d="
-                M 0 0
-                C 40 -45, -25 -95, 20 -135
-                C 65 -185, 15 -230, 45 -300
-              "
-              fill="none"
-              stroke="url(#arasSteamGradient)"
-              strokeWidth="80"
-              strokeLinecap="round"
-              filter="url(#arasSteamFilter)"
-            />
+        {/* ========================================
+            MOBILE STEAM - TWO LIGHT LAYERS
+        ======================================== */}
+
+        <g className={styles.mobileSteam}>
+          <g transform="translate(1290 655)">
+
+            {/* MOBILE LAYER 01 */}
+
+            <g
+              className={`
+                ${styles.mobileSteamLayer}
+                ${styles.mobileSteamOne}
+              `}
+            >
+              <ellipse
+                cx="-5"
+                cy="-45"
+                rx="35"
+                ry="75"
+                fill="url(#arasMobileSteam)"
+              />
+
+              <ellipse
+                cx="-24"
+                cy="-110"
+                rx="55"
+                ry="85"
+                fill="url(#arasMobileSteam)"
+              />
+
+              <ellipse
+                cx="-45"
+                cy="-190"
+                rx="70"
+                ry="100"
+                fill="url(#arasMobileSteam)"
+              />
+            </g>
+
+
+            {/* MOBILE LAYER 02 */}
+
+            <g
+              className={`
+                ${styles.mobileSteamLayer}
+                ${styles.mobileSteamTwo}
+              `}
+            >
+              <ellipse
+                cx="15"
+                cy="-45"
+                rx="40"
+                ry="70"
+                fill="url(#arasMobileSteam)"
+              />
+
+              <ellipse
+                cx="35"
+                cy="-125"
+                rx="60"
+                ry="95"
+                fill="url(#arasMobileSteam)"
+              />
+
+              <ellipse
+                cx="60"
+                cy="-200"
+                rx="75"
+                ry="105"
+                fill="url(#arasMobileSteam)"
+              />
+            </g>
           </g>
-
-          {/* STEAM LAYER 3 */}
-
-          <g
-            className={`${styles.steamLayer} ${styles.steamThree}`}
-          >
-            <path
-              d="
-                M -15 0
-                C -60 -65, 20 -110, -40 -155
-                C -90 -205, -40 -250, -95 -295
-              "
-              fill="none"
-              stroke="url(#arasSteamGradient)"
-              strokeWidth="55"
-              strokeLinecap="round"
-              filter="url(#arasSteamFilter)"
-            />
-          </g>
-
-          {/* STEAM LAYER 4 */}
-
-          <g
-            className={`${styles.steamLayer} ${styles.steamFour}`}
-          >
-            <path
-              d="
-                M 20 0
-                C -10 -50, 65 -80, 30 -140
-                C -10 -190, 65 -245, 15 -300
-              "
-              fill="none"
-              stroke="url(#arasSteamGradient)"
-              strokeWidth="90"
-              strokeLinecap="round"
-              filter="url(#arasSteamFilter)"
-            />
-          </g>
-
         </g>
       </svg>
     </div>
   );
 }
+
 
 /* ========================================
    HERO SECTION
@@ -215,16 +344,105 @@ function SteamEffect() {
 export default function HeroSection() {
   const heroRef = useRef(null);
 
+
   /* ========================================
-     GSAP INTRO ANIMATION
+     STEAM PERFORMANCE CONTROL
+  ======================================== */
+
+  useEffect(() => {
+    const hero = heroRef.current;
+
+    if (!hero) return;
+
+    let isVisible = false;
+
+
+    /* ========================================
+       UPDATE ANIMATION STATE
+    ======================================== */
+
+    function updateAnimation() {
+      const shouldAnimate =
+        isVisible &&
+        document.visibilityState === "visible";
+
+      hero.dataset.steamActive =
+        shouldAnimate ? "true" : "false";
+    }
+
+
+    /* ========================================
+       INTERSECTION OBSERVER
+    ======================================== */
+
+    let observer = null;
+
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          isVisible =
+            entry.isIntersecting &&
+            entry.intersectionRatio >= 0.05;
+
+          updateAnimation();
+        },
+
+        {
+          threshold: 0.05,
+        }
+      );
+
+      observer.observe(hero);
+    } else {
+      isVisible = true;
+
+      updateAnimation();
+    }
+
+
+    /* ========================================
+       BROWSER TAB VISIBILITY
+    ======================================== */
+
+    document.addEventListener(
+      "visibilitychange",
+      updateAnimation
+    );
+
+
+    /* ========================================
+       CLEANUP
+    ======================================== */
+
+    return () => {
+      observer?.disconnect();
+
+      document.removeEventListener(
+        "visibilitychange",
+        updateAnimation
+      );
+
+      hero.dataset.steamActive = "false";
+    };
+  }, []);
+
+
+  /* ========================================
+     RESPONSIVE GSAP INTRO ANIMATION
   ======================================== */
 
   useGSAP(
     () => {
       const media = gsap.matchMedia();
 
+
+      /* ========================================
+         DESKTOP INTRO ANIMATION
+      ======================================== */
+
       media.add(
-        "(prefers-reduced-motion: no-preference)",
+        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+
         () => {
           const timeline = gsap.timeline({
             defaults: {
@@ -233,6 +451,7 @@ export default function HeroSection() {
           });
 
           timeline
+
             .from(
               "[data-hero-eyebrow]",
               {
@@ -286,26 +505,73 @@ export default function HeroSection() {
         }
       );
 
+
+      /* ========================================
+         LIGHTWEIGHT MOBILE INTRO
+      ======================================== */
+
+      media.add(
+        "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
+
+        () => {
+
+          /*
+            Başlığı gizlemiyoruz.
+            Mobilde içerik hemen görünür.
+            Sadece küçük hareketler uygulanır.
+          */
+
+          gsap.from(
+            [
+              "[data-hero-eyebrow]",
+              "[data-hero-description]",
+              "[data-hero-button]",
+              "[data-hero-bottom]",
+            ],
+
+            {
+              y: 8,
+
+              duration: 0.4,
+
+              stagger: 0.04,
+
+              ease: "power2.out",
+
+              clearProps: "transform",
+            }
+          );
+        }
+      );
+
       return () => media.revert();
     },
+
     {
       scope: heroRef,
     }
   );
 
+
+  /* ========================================
+     HERO RENDER
+  ======================================== */
+
   return (
     <section
       ref={heroRef}
       id="anasayfa"
+      data-steam-active="false"
       className={styles.hero}
     >
+
       {/* ========================================
           BACKGROUND IMAGE
       ======================================== */}
 
       <div className={styles.background}>
         <Image
-          src="/images/hero-bg.png"
+          src="/images/hero-bg.webp"
           alt="Profesyonel ekipman ile gerçekleştirilen koltuk temizliği"
           fill
           sizes="100vw"
@@ -316,11 +582,13 @@ export default function HeroSection() {
         />
       </div>
 
+
       {/* ========================================
-          ANIMATED STEAM
+          OPTIMIZED STEAM
       ======================================== */}
 
       <SteamEffect />
+
 
       {/* ========================================
           BACKGROUND OVERLAY
@@ -331,12 +599,16 @@ export default function HeroSection() {
         aria-hidden="true"
       />
 
+
       {/* ========================================
           HERO CONTENT
       ======================================== */}
 
       <div
-        className={`site-container ${styles.container}`}
+        className={`
+          site-container
+          ${styles.container}
+        `}
       >
         <div className={styles.content}>
 
@@ -346,12 +618,15 @@ export default function HeroSection() {
             data-hero-eyebrow
             className={styles.eyebrow}
           >
-            <span className={styles.eyebrowLine} />
+            <span
+              className={styles.eyebrowLine}
+            />
 
             <span>
               Ankara · Profesyonel Koltuk Temizliği
             </span>
           </div>
+
 
           {/* MAIN TITLE */}
 
@@ -378,6 +653,7 @@ export default function HeroSection() {
             </span>
           </h1>
 
+
           {/* DESCRIPTION */}
 
           <p
@@ -390,7 +666,10 @@ export default function HeroSection() {
             ve konforu yeniden keşfedin.
           </p>
 
-          {/* CTA BUTTONS */}
+
+          {/* ========================================
+              CTA BUTTONS
+          ======================================== */}
 
           <div className={styles.actions}>
 
@@ -401,7 +680,10 @@ export default function HeroSection() {
               href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className={`premium-button ${styles.primaryButton}`}
+              className={`
+                premium-button
+                ${styles.primaryButton}
+              `}
             >
               <WhatsAppIcon size={21} />
 
@@ -413,6 +695,7 @@ export default function HeroSection() {
                 aria-hidden="true"
               />
             </a>
+
 
             {/* PHONE */}
 
@@ -429,9 +712,9 @@ export default function HeroSection() {
 
               <span>Bizi Arayın</span>
             </a>
-
           </div>
         </div>
+
 
         {/* ========================================
             HERO BOTTOM
@@ -444,15 +727,13 @@ export default function HeroSection() {
           <div className={styles.bottomBrand}>
             <span className={styles.bottomDot} />
 
-            <span>
-              Aras Temizlik
-            </span>
+            <span>Aras Temizlik</span>
 
-            <span className={styles.bottomDivider} />
+            <span
+              className={styles.bottomDivider}
+            />
 
-            <span>
-              Ankara, Türkiye
-            </span>
+            <span>Ankara, Türkiye</span>
           </div>
 
           <a

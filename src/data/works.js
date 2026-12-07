@@ -16,9 +16,9 @@ export const works = [
 
     category: "Koltuk Temizliği",
 
-    beforeImage: "/images/works/koltuk-yikama-before.png",
+    beforeImage: "/images/works/koltuk-yikama-before.webp",
 
-    afterImage: "/images/works/koltuk-yikama-after.png",
+    afterImage: "/images/works/koltuk-yikama-after.webp",
 
     description:
       "Koltuk temizliği öncesi ve sonrası karşılaştırması. Temsili görsel.",
@@ -39,9 +39,9 @@ export const works = [
 
     category: "Halı Temizliği",
 
-    beforeImage: "/images/works/hali-yikama-before.png",
+    beforeImage: "/images/works/hali-yikama-before.webp",
 
-    afterImage: "/images/works/hali-yikama-after.png",
+    afterImage: "/images/works/hali-yikama-after.webp",
 
     description:
       "Halı temizliği öncesi ve sonrası karşılaştırması. Temsili görsel.",
@@ -62,9 +62,9 @@ export const works = [
 
     category: "Araç Temizliği",
 
-    beforeImage: "/images/works/arac-koltugu-before.png",
+    beforeImage: "/images/works/arac-koltugu-before.webp",
 
-    afterImage: "/images/works/arac-koltugu-after.png",
+    afterImage: "/images/works/arac-koltugu-after.webp",
 
     description:
       "Araç koltuğu temizliği öncesi ve sonrası karşılaştırması. Temsili görsel.",
