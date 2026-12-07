@@ -1521,3 +1521,276 @@
     display: none;
   }
 }
+
+
+/* ========================================
+   PREMIUM HERO INTRO ANIMATIONS
+   FIRST PAINT / NO FLASH
+======================================== */
+
+
+/* ========================================
+   TEXT REVEAL KEYFRAMES
+======================================== */
+
+@keyframes heroTitleReveal {
+  from {
+    transform: translateY(110%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+
+/* ========================================
+   FADE & RISE KEYFRAMES
+======================================== */
+
+@keyframes heroFadeRise {
+  from {
+    opacity: 0;
+
+    transform: translateY(
+      var(--intro-distance, 20px)
+    );
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+
+/* ========================================
+   ENABLE ANIMATIONS
+======================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ========================================
+     COMMON ANIMATION SETTINGS
+  ======================================== */
+
+  .hero [data-hero-eyebrow],
+  .hero [data-hero-line],
+  .hero [data-hero-description],
+  .hero [data-hero-button],
+  .hero [data-hero-bottom] {
+
+    animation-timing-function:
+      cubic-bezier(0.16, 1, 0.3, 1);
+
+    /*
+      Gecikme süresince başlangıç
+      animasyon değerlerini uygula.
+
+      İlk yüklemede yazıların görünüp
+      tekrar kaybolmasını engeller.
+    */
+
+    animation-fill-mode: backwards;
+
+    animation-iteration-count: 1;
+  }
+
+
+  /* ========================================
+     DESKTOP EYEBROW
+  ======================================== */
+
+  .hero [data-hero-eyebrow] {
+    --intro-distance: 20px;
+
+    animation-name: heroFadeRise;
+
+    animation-duration: 0.7s;
+
+    animation-delay: 0.1s;
+  }
+
+
+  /* ========================================
+     DESKTOP TITLE
+  ======================================== */
+
+  .hero [data-hero-line] {
+    animation-name: heroTitleReveal;
+
+    animation-duration: 1.1s;
+
+    animation-delay: 0.2s;
+  }
+
+
+  /* TITLE LINE 02 */
+
+  .lineMask:nth-child(2) > [data-hero-line] {
+    animation-delay: 0.33s;
+  }
+
+
+  /* TITLE LINE 03 */
+
+  .lineMask:nth-child(3) > [data-hero-line] {
+    animation-delay: 0.46s;
+  }
+
+
+  /* ========================================
+     DESKTOP DESCRIPTION
+  ======================================== */
+
+  .hero [data-hero-description] {
+    --intro-distance: 22px;
+
+    animation-name: heroFadeRise;
+
+    animation-duration: 0.85s;
+
+    animation-delay: 0.65s;
+  }
+
+
+  /* ========================================
+     DESKTOP BUTTONS
+  ======================================== */
+
+  .hero [data-hero-button] {
+    --intro-distance: 18px;
+
+    animation-name: heroFadeRise;
+
+    animation-duration: 0.75s;
+
+    animation-delay: 0.85s;
+  }
+
+
+  /* SECOND BUTTON */
+
+  .hero [data-hero-button] + [data-hero-button] {
+    animation-delay: 0.97s;
+  }
+
+
+  /* ========================================
+     DESKTOP BOTTOM
+  ======================================== */
+
+  .hero [data-hero-bottom] {
+    --intro-distance: 12px;
+
+    animation-name: heroFadeRise;
+
+    animation-duration: 0.65s;
+
+    animation-delay: 1.15s;
+  }
+}
+
+
+/* ========================================
+   PREMIUM MOBILE INTRO ANIMATIONS
+======================================== */
+
+@media (max-width: 1023px) and
+       (prefers-reduced-motion: no-preference) {
+
+  /* MOBILE EYEBROW */
+
+  .hero [data-hero-eyebrow] {
+    --intro-distance: 18px;
+
+    animation-duration: 0.55s;
+
+    animation-delay: 0.05s;
+  }
+
+
+  /* MOBILE TITLE */
+
+  .hero [data-hero-line] {
+    animation-duration: 0.85s;
+
+    animation-delay: 0.15s;
+  }
+
+
+  /* MOBILE TITLE LINE 02 */
+
+  .lineMask:nth-child(2) > [data-hero-line] {
+    animation-delay: 0.26s;
+  }
+
+
+  /* MOBILE TITLE LINE 03 */
+
+  .lineMask:nth-child(3) > [data-hero-line] {
+    animation-delay: 0.37s;
+  }
+
+
+  /* MOBILE DESCRIPTION */
+
+  .hero [data-hero-description] {
+    --intro-distance: 24px;
+
+    animation-duration: 0.65s;
+
+    animation-delay: 0.45s;
+  }
+
+
+  /* MOBILE BUTTONS */
+
+  .hero [data-hero-button] {
+    --intro-distance: 20px;
+
+    animation-duration: 0.6s;
+
+    animation-delay: 0.65s;
+  }
+
+
+  /* MOBILE SECOND BUTTON */
+
+  .hero [data-hero-button] + [data-hero-button] {
+    animation-delay: 0.75s;
+  }
+
+
+  /* MOBILE BOTTOM */
+
+  .hero [data-hero-bottom] {
+    --intro-distance: 15px;
+
+    animation-duration: 0.5s;
+
+    animation-delay: 0.85s;
+  }
+}
+
+
+/* ========================================
+   INTRO ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero [data-hero-eyebrow],
+  .hero [data-hero-line],
+  .hero [data-hero-description],
+  .hero [data-hero-button],
+  .hero [data-hero-bottom] {
+
+    animation: none;
+
+    opacity: 1;
+
+    transform: none;
+  }
+}

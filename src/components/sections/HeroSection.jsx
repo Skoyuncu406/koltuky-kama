@@ -10,18 +10,12 @@ import {
   Phone,
 } from "lucide-react";
 
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-
 import {
   company,
   whatsappLink,
 } from "@/data/company";
 
 import styles from "./HeroSection.module.css";
-
-gsap.registerPlugin(useGSAP);
-
 
 /* ========================================
    WHATSAPP ICON
@@ -500,121 +494,6 @@ export default function HeroSection() {
   /* ========================================
      RESPONSIVE GSAP INTRO ANIMATION
   ======================================== */
-
-  useGSAP(
-    () => {
-      const media = gsap.matchMedia();
-
-
-      /* ========================================
-         DESKTOP INTRO ANIMATION
-      ======================================== */
-
-      media.add(
-        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-
-        () => {
-          const timeline = gsap.timeline({
-            defaults: {
-              ease: "power3.out",
-            },
-          });
-
-          timeline
-
-            .from(
-              "[data-hero-eyebrow]",
-              {
-                opacity: 0,
-                y: 20,
-                duration: 0.7,
-              },
-              0.1
-            )
-
-            .from(
-              "[data-hero-line]",
-              {
-                yPercent: 110,
-                duration: 1.1,
-                stagger: 0.13,
-              },
-              0.2
-            )
-
-            .from(
-              "[data-hero-description]",
-              {
-                opacity: 0,
-                y: 22,
-                duration: 0.85,
-              },
-              0.65
-            )
-
-            .from(
-              "[data-hero-button]",
-              {
-                opacity: 0,
-                y: 18,
-                duration: 0.75,
-                stagger: 0.12,
-              },
-              0.85
-            )
-
-            .from(
-              "[data-hero-bottom]",
-              {
-                opacity: 0,
-                y: 12,
-                duration: 0.65,
-              },
-              1.15
-            );
-        }
-      );
-
-
-      /* ========================================
-         LIGHTWEIGHT MOBILE INTRO
-      ======================================== */
-
-      media.add(
-        "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
-
-        () => {
-          gsap.from(
-            [
-              "[data-hero-eyebrow]",
-              "[data-hero-description]",
-              "[data-hero-button]",
-              "[data-hero-bottom]",
-            ],
-
-            {
-              y: 8,
-
-              duration: 0.4,
-
-              stagger: 0.04,
-
-              ease: "power2.out",
-
-              clearProps: "transform",
-            }
-          );
-        }
-      );
-
-      return () => media.revert();
-    },
-
-    {
-      scope: heroRef,
-    }
-  );
-
 
   /* ========================================
      HERO RENDER
