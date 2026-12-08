@@ -3,6 +3,7 @@ import AboutSection from "@/components/sections/AboutSection";
 import ServicesSection from "@/components/sections/ServicesSection";
 import BeforeAfterSection from "@/components/sections/BeforeAfterSection";
 import ContactSection from "@/components/sections/ContactSection";
+import FaqSection from "@/components/sections/FaqSection";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
       {/* BEFORE & AFTER SECTION */}
 
       <BeforeAfterSection />
+      <FaqSection />
 
       {/* CONTACT SECTION */}
 

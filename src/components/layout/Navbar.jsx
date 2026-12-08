@@ -23,6 +23,7 @@ import WorksNav, {
 } from "./WorksNav";
 
 
+
 /* ========================================
    NAVIGATION LINKS
 ======================================== */
@@ -32,23 +33,33 @@ const navigation = [
     label: "Anasayfa",
     href: "/#anasayfa",
   },
+
   {
     label: "Hakkımızda",
     href: "/#hakkimizda",
   },
+
   {
     label: "Hizmetlerimiz",
     href: "/#hizmetlerimiz",
   },
+
   {
     label: "Öncesi & Sonrası",
     href: "/#oncesi-sonrasi",
   },
+
+  {
+    label: "Sıkça Sorulan Sorular",
+    href: "/#merak-edilen-sorular",
+  },
+
   {
     label: "İletişim",
     href: "/#iletisim",
   },
 ];
+
 
 
 /* ========================================
@@ -81,6 +92,11 @@ function WhatsAppIcon({
    OPTIMIZED PHONE ICON
 ======================================== */
 
+
+/* ========================================
+   RESPONSIVE ANIMATED PHONE ICON
+======================================== */
+
 function AnimatedPhoneIcon({
   mobile = false,
 }) {
@@ -90,6 +106,7 @@ function AnimatedPhoneIcon({
         relative isolate
         inline-flex shrink-0
         items-center justify-center
+        overflow-visible
 
         ${
           mobile
@@ -100,26 +117,37 @@ function AnimatedPhoneIcon({
     >
 
       {/* ========================================
-          DESKTOP ANIMATED BLUE RING
+          MOBILE & DESKTOP ANIMATED RING
       ======================================== */}
 
-      {!mobile && (
-        <span
-          aria-hidden="true"
-          className="
-            pointer-events-none
+      <span
+        aria-hidden="true"
+        className={`
+          pointer-events-none
 
-            absolute inset-0
+          absolute inset-0
 
-            rounded-full
-            border border-brand/60
-            bg-brand/15
+          rounded-full
 
-            motion-safe:animate-[ping_2.8s_ease-out_infinite]
-            motion-reduce:hidden
-          "
-        />
-      )}
+          motion-reduce:hidden
+
+          ${
+            mobile
+              ? `
+                border border-brand/80
+                bg-brand/25
+
+                motion-safe:animate-[ping_2.6s_ease-out_infinite]
+              `
+              : `
+                border border-brand/60
+                bg-brand/15
+
+                motion-safe:animate-[ping_2.8s_ease-out_infinite]
+              `
+          }
+        `}
+      />
 
 
       {/* ========================================
@@ -134,6 +162,7 @@ function AnimatedPhoneIcon({
           items-center justify-center
 
           rounded-full
+
           border border-brand/25
 
           bg-brand/5
@@ -142,10 +171,13 @@ function AnimatedPhoneIcon({
           ${
             mobile
               ? `
-                transition-none
+                transition-colors
+                duration-200
 
                 active:bg-brand
                 active:text-white
+
+                motion-reduce:transition-none
               `
               : `
                 transition-[transform,background-color,border-color,color]
@@ -164,8 +196,11 @@ function AnimatedPhoneIcon({
       >
         <Phone
           size={mobile ? 15 : 17}
+
           strokeWidth={1.7}
+
           aria-hidden="true"
+
           className={`
             ${
               mobile
@@ -677,19 +712,19 @@ export default function Navbar() {
             DESKTOP NAVIGATION
         ======================================== */}
 
-        <nav
-          aria-label="Ana navigasyon"
-          className="
-            hidden flex-1 items-center
+<nav
+  aria-label="Ana navigasyon"
+  className="
+    hidden min-w-0 flex-1
+    items-center justify-center
 
-            justify-center
+    gap-3
 
-            gap-5
-
-            xl:flex
-            2xl:gap-9
-          "
-        >
+    xl:flex
+    min-[1440px]:gap-5
+    2xl:gap-6
+  "
+>
           {navigation.map((item) => {
 
             /* ========================================
