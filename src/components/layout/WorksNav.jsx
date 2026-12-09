@@ -10,6 +10,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
+
 /* ========================================
    WORKS NAVIGATION LINKS
 ======================================== */
@@ -24,6 +25,7 @@ const workLinks = [
     href: "/calismalarimiz",
   },
 ];
+
 
 /* ========================================
    DESKTOP WORKS DROPDOWN
@@ -58,6 +60,7 @@ export default function WorksNav() {
         }
       }}
     >
+
       {/* MAIN NAVIGATION LINK */}
 
       <div className="flex items-center gap-1">
@@ -66,12 +69,16 @@ export default function WorksNav() {
           onClick={() => setOpen(false)}
           className="
             nav-link whitespace-nowrap
-            text-[13px] font-medium
+
+            text-[13px]
+            font-medium
+
             2xl:text-[14px]
           "
         >
           Öncesi &amp; Sonrası
         </Link>
+
 
         {/* DROPDOWN TOGGLE */}
 
@@ -85,11 +92,16 @@ export default function WorksNav() {
           }
           aria-expanded={open}
           aria-controls="desktop-works-dropdown"
-          onClick={() => setOpen((previous) => !previous)}
+          onClick={() =>
+            setOpen((previous) => !previous)
+          }
           className="
             flex h-8 w-6
+
             cursor-pointer
+
             items-center justify-center
+
             text-brand
           "
         >
@@ -98,13 +110,17 @@ export default function WorksNav() {
             strokeWidth={1.7}
             aria-hidden="true"
             className={`
-              transition-transform duration-300
+              transition-transform
+              duration-300
+
               motion-reduce:transition-none
+
               ${open ? "rotate-180" : ""}
             `}
           />
         </button>
       </div>
+
 
       {/* ========================================
           DESKTOP DROPDOWN PANEL
@@ -136,14 +152,17 @@ export default function WorksNav() {
         <div
           className="
             overflow-hidden
+
             rounded-[10px]
 
             border border-brand/10
+
             bg-[#f5f7fa]
 
             shadow-[0_18px_50px_rgba(16,44,80,0.13)]
           "
         >
+
           {/* TOP BLUE LINE */}
 
           <div
@@ -156,13 +175,16 @@ export default function WorksNav() {
             "
           />
 
+
           {/* DROPDOWN TITLE */}
 
           <div
             className="
               px-5 pb-2 pt-4
 
-              text-[10px] font-semibold
+              text-[10px]
+              font-semibold
+
               tracking-[0.16em]
 
               text-brand
@@ -170,6 +192,7 @@ export default function WorksNav() {
           >
             ÖNCESİ &amp; SONRASI
           </div>
+
 
           {/* DROPDOWN LINKS */}
 
@@ -180,13 +203,16 @@ export default function WorksNav() {
               onClick={() => setOpen(false)}
               className={`
                 group flex items-center
+
                 justify-between gap-3
 
                 px-5 py-4
 
-                text-[13px] font-medium
+                text-[13px]
+                font-medium
 
-                transition-colors duration-300
+                transition-colors
+                duration-300
 
                 ${
                   index === 0
@@ -201,7 +227,8 @@ export default function WorksNav() {
                     : `
                       bg-brand/5
 
-                      font-semibold text-brand
+                      font-semibold
+                      text-brand
 
                       hover:bg-brand
                       hover:text-white
@@ -209,7 +236,9 @@ export default function WorksNav() {
                 }
               `}
             >
-              <span>{item.label}</span>
+              <span>
+                {item.label}
+              </span>
 
               <ArrowUpRight
                 size={16}
@@ -218,7 +247,8 @@ export default function WorksNav() {
                 className="
                   shrink-0
 
-                  transition-transform duration-300
+                  transition-transform
+                  duration-300
 
                   group-hover:translate-x-0.5
                   group-hover:-translate-y-0.5
@@ -228,21 +258,24 @@ export default function WorksNav() {
               />
             </Link>
           ))}
+
         </div>
       </div>
     </div>
   );
 }
 
+
 /* ========================================
    MOBILE WORKS DROPDOWN
+   CLEAN & UNNUMBERED
 ======================================== */
 
 export function MobileWorksNav({
-  index,
   onNavigate,
 }) {
   const [open, setOpen] = useState(false);
+
 
   /* CLOSE MOBILE NAVIGATION */
 
@@ -252,18 +285,25 @@ export function MobileWorksNav({
     onNavigate?.();
   };
 
+
   return (
     <div className="border-b border-brand/10">
 
-      {/* MOBILE MAIN LINK */}
+      {/* ========================================
+          MOBILE MAIN NAVIGATION
+      ======================================== */}
 
       <div className="flex items-center justify-between gap-3">
+
+        {/* MOBILE MAIN LINK */}
+
         <Link
           href="/#oncesi-sonrasi"
           onClick={handleNavigate}
           className="
             flex min-w-0 flex-1
-            items-center gap-4
+
+            items-center
 
             py-4
 
@@ -272,27 +312,20 @@ export function MobileWorksNav({
         >
           <span
             className="
-              text-[10px]
-              font-medium
+              min-w-0
 
-              text-[#64748b]
-            "
-          >
-            {String(index + 1).padStart(2, "0")}
-          </span>
-
-          <span
-            className="
               font-heading
 
               text-[19px]
               font-medium
+
               tracking-[-0.04em]
             "
           >
             Öncesi &amp; Sonrası
           </span>
         </Link>
+
 
         {/* MOBILE DROPDOWN TOGGLE */}
 
@@ -305,7 +338,9 @@ export function MobileWorksNav({
           }
           aria-expanded={open}
           aria-controls="mobile-works-dropdown"
-          onClick={() => setOpen((previous) => !previous)}
+          onClick={() =>
+            setOpen((previous) => !previous)
+          }
           className="
             flex h-11 w-11 shrink-0
 
@@ -319,7 +354,8 @@ export function MobileWorksNav({
             strokeWidth={1.6}
             aria-hidden="true"
             className={`
-              transition-transform duration-300
+              transition-transform
+              duration-300
 
               motion-reduce:transition-none
 
@@ -328,6 +364,7 @@ export function MobileWorksNav({
           />
         </button>
       </div>
+
 
       {/* ========================================
           MOBILE EXPANDED MENU
@@ -354,6 +391,7 @@ export function MobileWorksNav({
         `}
       >
         <div className="min-h-0 overflow-hidden">
+
           <div
             className="
               mb-4 ml-5
@@ -363,6 +401,9 @@ export function MobileWorksNav({
               pl-4
             "
           >
+
+            {/* MOBILE WORKS LINKS */}
+
             {workLinks.map((item, index) => (
               <Link
                 key={item.href}
@@ -370,6 +411,7 @@ export function MobileWorksNav({
                 onClick={handleNavigate}
                 className={`
                   flex items-center
+
                   justify-between gap-3
 
                   py-3
@@ -377,7 +419,8 @@ export function MobileWorksNav({
                   text-[12px]
                   leading-relaxed
 
-                  transition-colors duration-300
+                  transition-colors
+                  duration-300
 
                   ${
                     index === 0
@@ -396,28 +439,38 @@ export function MobileWorksNav({
                   }
                 `}
               >
-                <span>{item.label}</span>
+                <span>
+                  {item.label}
+                </span>
 
                 {index === 0 ? (
                   <ArrowUpRight
                     size={15}
                     strokeWidth={1.6}
                     aria-hidden="true"
-                    className="shrink-0 text-brand"
+                    className="
+                      shrink-0
+                      text-brand
+                    "
                   />
                 ) : (
                   <ArrowRight
                     size={16}
                     strokeWidth={1.6}
                     aria-hidden="true"
-                    className="shrink-0 text-brand"
+                    className="
+                      shrink-0
+                      text-brand
+                    "
                   />
                 )}
               </Link>
             ))}
+
           </div>
         </div>
       </div>
+
     </div>
   );
 }

@@ -12,7 +12,7 @@ import FaqAccordion from "@/components/ui/FaqAccordion";
 
 import FaqMobileDirectory from "@/components/sections/FaqMobileDirectory";
 
-import { faqCategories, faqs } from "@/data/faq";
+import { faqCategories } from "@/data/faq";
 
 import { company, whatsappLink } from "@/data/company";
 
@@ -76,12 +76,15 @@ export default function FaqPage() {
           "
         >
           <div className="site-container">
-            {/* BREADCRUMB */}
+            {/* ========================================
+                BREADCRUMB
+            ======================================== */}
 
             <nav
               aria-label="Sayfa konumu"
               className="
                 flex flex-wrap
+
                 items-center gap-2
 
                 text-[12px]
@@ -94,9 +97,11 @@ export default function FaqPage() {
                 href="/"
                 className="
                   inline-flex
+
                   items-center gap-2
 
                   transition-colors
+
                   hover:text-brand
                 "
               >
@@ -111,7 +116,9 @@ export default function FaqPage() {
               </span>
             </nav>
 
-            {/* EYEBROW */}
+            {/* ========================================
+                EYEBROW
+            ======================================== */}
 
             <div
               className="
@@ -129,11 +136,20 @@ export default function FaqPage() {
                 md:text-[11px]
               "
             >
-              <span aria-hidden="true" className="h-px w-8 bg-brand" />
+              <span
+                aria-hidden="true"
+                className="
+                  h-px w-8
+
+                  bg-brand
+                "
+              />
               ARAS TEMİZLİK
             </div>
 
-            {/* PAGE TITLE */}
+            {/* ========================================
+                PAGE TITLE
+            ======================================== */}
 
             <h1
               className="
@@ -154,7 +170,9 @@ export default function FaqPage() {
               <span className="block text-brand">Sorular.</span>
             </h1>
 
-            {/* DESCRIPTION */}
+            {/* ========================================
+                PAGE DESCRIPTION
+            ======================================== */}
 
             <p
               className="
@@ -177,34 +195,6 @@ export default function FaqPage() {
               Temizlik hizmetlerimiz, çalışma yöntemlerimiz ve hizmet sürecimiz
               hakkında merak ettiğiniz soruların cevaplarını keşfedin.
             </p>
-
-            {/* QUESTION COUNT */}
-
-            <div
-              className="
-                mt-6
-
-                flex flex-wrap
-                items-center gap-3
-
-                text-[12px]
-                font-medium
-
-                text-brand
-              "
-            >
-              <span>{faqs.length} Soru</span>
-
-              <span
-                aria-hidden="true"
-                className="
-                  h-px w-5
-                  bg-brand/40
-                "
-              />
-
-              <span>{faqCategories.length} Kategori</span>
-            </div>
           </div>
         </section>
 
@@ -251,6 +241,8 @@ export default function FaqPage() {
                   lg:top-[112px]
                 "
               >
+                {/* SIDEBAR TITLE */}
+
                 <p
                   className="
                     mb-5
@@ -265,7 +257,10 @@ export default function FaqPage() {
                   Soru Kategorileri
                 </p>
 
-                {/* CATEGORY LINKS */}
+                {/* ========================================
+                    CATEGORY LINKS
+                    WITHOUT DECORATIVE NUMBERS
+                ======================================== */}
 
                 <nav
                   aria-label="Soru kategorileri"
@@ -276,64 +271,50 @@ export default function FaqPage() {
                     border-brand/15
                   "
                 >
-                  {faqCategories.map((category, index) => (
+                  {faqCategories.map((category) => (
                     <a
                       key={category.id}
                       href={`#${category.id}`}
                       className="
-                          group
+                        group
 
-                          flex items-center
-                          justify-between gap-3
+                        flex items-center
+                        justify-between gap-3
 
-                          border-b
-                          border-brand/15
+                        border-b
+                        border-brand/15
 
-                          py-4
+                        py-4
 
-                          text-[14px]
-                          font-medium
+                        text-[14px]
+                        font-medium
 
-                          text-brand-dark
+                        text-brand-dark
 
-                          transition-colors
-                          hover:text-brand
-                        "
+                        transition-colors
+                        hover:text-brand
+                      "
                     >
-                      <span
-                        className="
-                            flex min-w-0
-                            items-center gap-3
-                          "
-                      >
-                        <span
-                          className="
-                              shrink-0
+                      {/* CATEGORY NAME */}
 
-                              text-[10px]
-                              text-muted
-                            "
-                        >
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
+                      <span className="min-w-0">{category.title}</span>
 
-                        <span>{category.title}</span>
-                      </span>
+                      {/* CATEGORY ARROW */}
 
                       <ArrowUpRight
                         size={16}
                         strokeWidth={1.5}
                         aria-hidden="true"
                         className="
-                            shrink-0
+                          shrink-0
 
-                            text-brand
+                          text-brand
 
-                            transition-transform
+                          transition-transform
 
-                            motion-safe:group-hover:translate-x-0.5
-                            motion-safe:group-hover:-translate-y-0.5
-                          "
+                          motion-safe:group-hover:translate-x-0.5
+                          motion-safe:group-hover:-translate-y-0.5
+                        "
                       />
                     </a>
                   ))}
@@ -355,87 +336,61 @@ export default function FaqPage() {
                   xl:gap-20
                 "
               >
-                {faqCategories.map((category, index) => (
+                {faqCategories.map((category) => (
                   <section
                     key={category.id}
                     id={category.id}
                     aria-labelledby={`${category.id}-title`}
                   >
-                    {/* CATEGORY HEADER */}
+                    {/* ========================================
+                        CATEGORY HEADER
+                    ======================================== */}
 
-                    <div
-                      className="
-                          mb-6
-
-                          flex flex-wrap
-
-                          items-end
-                          justify-between
-
-                          gap-3
-                        "
-                    >
-                      <div className="min-w-0">
-                        <span
-                          className="
-                              text-[10px]
-                              font-semibold
-
-                              tracking-[0.15em]
-
-                              text-brand
-                            "
-                        >
-                          SORULAR / {String(index + 1).padStart(2, "0")}
-                        </span>
-
-                        {/* CATEGORY TITLE */}
-
-                        <h2
-                          id={`${category.id}-title`}
-                          className="
-                              mt-2
-
-                              font-heading
-                              font-bold
-
-                              text-[clamp(26px,3vw,40px)]
-
-                              leading-[1.2]
-                              tracking-[-0.045em]
-
-                              text-brand-dark
-                            "
-                        >
-                          {category.title}
-                        </h2>
-                      </div>
-
-                      {/* CATEGORY COUNT */}
+                    <div className="mb-6 min-w-0">
+                      {/* CATEGORY EYEBROW */}
 
                       <span
                         className="
-                            shrink-0
+                          text-[10px]
+                          font-semibold
 
-                            text-[12px]
-                            text-muted
-                          "
+                          tracking-[0.15em]
+
+                          text-brand
+                        "
                       >
-                        {category.questions.length} Soru
+                        SORULAR
                       </span>
+
+                      {/* CATEGORY TITLE */}
+
+                      <h2
+                        id={`${category.id}-title`}
+                        className="
+                          mt-2
+
+                          font-heading
+                          font-bold
+
+                          text-[clamp(26px,3vw,40px)]
+
+                          leading-[1.2]
+                          tracking-[-0.045em]
+
+                          text-brand-dark
+                        "
+                      >
+                        {category.title}
+                      </h2>
                     </div>
 
-                    {/* CATEGORY ACCORDION */}
+                    {/* ========================================
+                        CATEGORY ACCORDION
+                    ======================================== */}
 
                     <FaqAccordion
                       items={category.questions}
                       groupName={`faq-${category.id}`}
-                      startIndex={faqCategories
-                        .slice(0, index)
-                        .reduce(
-                          (total, item) => total + item.questions.length,
-                          0,
-                        )}
                     />
                   </section>
                 ))}
@@ -517,7 +472,9 @@ export default function FaqPage() {
             lg:items-center
           "
         >
-          {/* CONTACT CONTENT */}
+          {/* ========================================
+              CONTACT CONTENT
+          ======================================== */}
 
           <div className="min-w-0">
             <span
@@ -532,6 +489,8 @@ export default function FaqPage() {
             >
               ARAS TEMİZLİK
             </span>
+
+            {/* CONTACT TITLE */}
 
             <h2
               className="
@@ -551,6 +510,8 @@ export default function FaqPage() {
               Aradığınız cevabı
               <span className="block text-brand">bulamadınız mı?</span>
             </h2>
+
+            {/* CONTACT DESCRIPTION */}
 
             <p
               className="
@@ -582,7 +543,9 @@ export default function FaqPage() {
               gap-3
             "
           >
-            {/* WHATSAPP BUTTON */}
+            {/* ========================================
+                WHATSAPP BUTTON
+            ======================================== */}
 
             <a
               href={whatsappLink}
@@ -601,7 +564,9 @@ export default function FaqPage() {
               <ArrowUpRight size={18} strokeWidth={1.6} aria-hidden="true" />
             </a>
 
-            {/* PHONE BUTTON */}
+            {/* ========================================
+                PHONE BUTTON
+            ======================================== */}
 
             <a
               href={company.phoneHref}

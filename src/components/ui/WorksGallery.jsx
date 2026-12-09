@@ -1,16 +1,21 @@
 
 import { MoveHorizontal } from "lucide-react";
+
 import BeforeAfterSlider from "./BeforeAfterSlider";
+
 
 /* ========================================
    WORKS GALLERY
 ======================================== */
 
-export default function WorksGallery({ items = [] }) {
+export default function WorksGallery({
+  items = [],
+}) {
   return (
     <div
       className="
         grid grid-cols-1
+
         gap-x-7 gap-y-10
 
         md:grid-cols-2
@@ -28,40 +33,53 @@ export default function WorksGallery({ items = [] }) {
           data-work-item
           className="min-w-0"
         >
-          {/* BEFORE & AFTER SLIDER */}
+
+          {/* ========================================
+              BEFORE & AFTER SLIDER
+          ======================================== */}
 
           <BeforeAfterSlider work={work} />
 
-          {/* WORK CONTENT */}
+
+          {/* ========================================
+              WORK CONTENT
+          ======================================== */}
 
           <div className="pt-5">
+
             {/* CATEGORY */}
 
             <div
               className="
-                mb-3 flex items-center
-                justify-between gap-3
+                mb-3
 
-                text-[10px] font-medium
-                uppercase tracking-[0.14em]
+                text-[10px]
+                font-medium
+
+                uppercase
+                tracking-[0.14em]
+
                 text-brand
               "
             >
-              <span>{work.category}</span>
-
-              <span className="shrink-0 text-[#64748b]">
-                / {String(work.id).padStart(2, "0")}
-              </span>
+              {work.category}
             </div>
 
-            {/* TITLE */}
+
+            {/* ========================================
+                WORK TITLE
+            ======================================== */}
 
             <h3
               className="
                 font-heading
-                text-[22px] font-semibold
+
+                text-[22px]
+                font-semibold
+
                 leading-[1.25]
                 tracking-[-0.045em]
+
                 text-brand-dark
 
                 xl:text-[27px]
@@ -70,12 +88,19 @@ export default function WorksGallery({ items = [] }) {
               {work.title}
             </h3>
 
-            {/* DESCRIPTION */}
+
+            {/* ========================================
+                WORK DESCRIPTION
+            ======================================== */}
 
             <p
               className="
-                mt-3 text-[13px]
+                mt-3
+
+                text-[13px]
+
                 leading-[1.75]
+
                 text-[#526478]
 
                 xl:text-[14px]
@@ -84,16 +109,24 @@ export default function WorksGallery({ items = [] }) {
               {work.description}
             </p>
 
-            {/* SLIDER INSTRUCTION */}
+
+            {/* ========================================
+                SLIDER INSTRUCTION
+            ======================================== */}
 
             <div
               className="
-                mt-5 flex items-center gap-3
+                mt-5
+
+                flex items-center gap-3
 
                 border-t border-brand/15
+
                 pt-4
 
-                text-[11px] font-medium
+                text-[11px]
+                font-medium
+
                 text-brand
               "
             >
@@ -101,6 +134,7 @@ export default function WorksGallery({ items = [] }) {
                 size={19}
                 strokeWidth={1.5}
                 aria-hidden="true"
+
                 className="shrink-0"
               />
 
@@ -108,6 +142,7 @@ export default function WorksGallery({ items = [] }) {
                 Sürükleyin ve farkı keşfedin.
               </span>
             </div>
+
           </div>
         </article>
       ))}

@@ -15,6 +15,7 @@ import {
   getServiceHref,
 } from "@/data/services";
 
+
 /* ========================================
    DESKTOP SERVICES DROPDOWN
 ======================================== */
@@ -30,18 +31,25 @@ export default function ServicesNav() {
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) {
+        if (
+          !event.currentTarget.contains(
+            event.relatedTarget
+          )
+        ) {
           setOpen(false);
         }
       }}
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           event.preventDefault();
+
           setOpen(false);
+
           toggleRef.current?.focus();
         }
       }}
     >
+
       {/* MAIN NAVIGATION LINK */}
 
       <div className="flex items-center gap-1">
@@ -50,12 +58,16 @@ export default function ServicesNav() {
           onClick={() => setOpen(false)}
           className="
             nav-link whitespace-nowrap
-            text-[13px] font-medium
+
+            text-[13px]
+            font-medium
+
             2xl:text-[14px]
           "
         >
           Hizmetlerimiz
         </Link>
+
 
         {/* DROPDOWN TOGGLE */}
 
@@ -69,10 +81,14 @@ export default function ServicesNav() {
           }
           aria-expanded={open}
           aria-controls="desktop-services-dropdown"
-          onClick={() => setOpen((previous) => !previous)}
+          onClick={() =>
+            setOpen((previous) => !previous)
+          }
           className="
             flex h-8 w-6
+
             items-center justify-center
+
             text-brand
           "
         >
@@ -80,12 +96,15 @@ export default function ServicesNav() {
             size={14}
             strokeWidth={1.7}
             className={`
-              transition-transform duration-300
+              transition-transform
+              duration-300
+
               ${open ? "rotate-180" : ""}
             `}
           />
         </button>
       </div>
+
 
       {/* ========================================
           DROPDOWN PANEL
@@ -97,7 +116,9 @@ export default function ServicesNav() {
         inert={!open}
         className={`
           absolute left-1/2 top-full z-[70]
+
           w-[330px] -translate-x-1/2
+
           pt-3
 
           transition-[opacity,visibility,transform]
@@ -112,38 +133,59 @@ export default function ServicesNav() {
       >
         <div
           className="
-            overflow-hidden rounded-[10px]
+            overflow-hidden
+
+            rounded-[10px]
+
             border border-brand/10
+
             bg-[#f5f7fa]
+
             shadow-[0_18px_50px_rgba(16,44,80,0.13)]
           "
         >
+
           {/* TOP BLUE DETAIL */}
 
           <div
             className="
               h-[3px] w-full
+
               bg-linear-to-r
-              from-brand-dark to-brand-light
+              from-brand-dark
+              to-brand-light
             "
           />
+
+
+          {/* DROPDOWN TITLE */}
 
           <div
             className="
               px-5 pb-2 pt-4
-              text-[10px] font-semibold
-              tracking-[0.18em] text-brand
+
+              text-[10px]
+              font-semibold
+
+              tracking-[0.18em]
+
+              text-brand
             "
           >
             TEMİZLİK HİZMETLERİMİZ
           </div>
 
-          {/* SERVICE LINKS */}
+
+          {/* ========================================
+              SERVICE LINKS
+          ======================================== */}
 
           <div
             className="
               max-h-[calc(100dvh-210px)]
+
               overflow-y-auto
+
               px-3 pb-2
             "
           >
@@ -154,27 +196,43 @@ export default function ServicesNav() {
                 onClick={() => setOpen(false)}
                 className="
                   group flex items-center
+
                   justify-between gap-3
 
                   border-b border-brand/8
+
                   px-3 py-3
 
-                  text-[12px] font-medium
-                  leading-relaxed text-brand-dark
+                  text-[12px]
+                  font-medium
 
-                  transition-colors duration-300
-                  hover:bg-brand/5 hover:text-brand
+                  leading-relaxed
+
+                  text-brand-dark
+
+                  transition-colors
+                  duration-300
+
+                  hover:bg-brand/5
+                  hover:text-brand
                 "
               >
-                <span>{service.title}</span>
+                <span>
+                  {service.title}
+                </span>
 
                 <ArrowUpRight
                   size={15}
                   strokeWidth={1.5}
                   aria-hidden="true"
                   className="
-                    shrink-0 text-brand
-                    transition-transform duration-300
+                    shrink-0
+
+                    text-brand
+
+                    transition-transform
+                    duration-300
+
                     group-hover:translate-x-0.5
                     group-hover:-translate-y-0.5
                   "
@@ -183,52 +241,78 @@ export default function ServicesNav() {
             ))}
           </div>
 
-          {/* ALL SERVICES */}
+
+          {/* ========================================
+              ALL SERVICES
+          ======================================== */}
 
           <Link
             href="/hizmetler"
             onClick={() => setOpen(false)}
             className="
               group flex items-center
-              justify-between gap-3
-              bg-brand/5 px-6 py-4
-              text-[13px] font-semibold text-brand
 
-              transition-colors duration-300
-              hover:bg-brand hover:text-white
+              justify-between gap-3
+
+              bg-brand/5
+
+              px-6 py-4
+
+              text-[13px]
+              font-semibold
+
+              text-brand
+
+              transition-colors
+              duration-300
+
+              hover:bg-brand
+              hover:text-white
             "
           >
-            <span>Tüm Hizmetleri Gör</span>
+            <span>
+              Tüm Hizmetleri Gör
+            </span>
 
             <ArrowRight
               size={17}
               strokeWidth={1.6}
               aria-hidden="true"
               className="
-                transition-transform duration-300
+                transition-transform
+                duration-300
+
                 group-hover:translate-x-1
               "
             />
           </Link>
+
         </div>
       </div>
     </div>
   );
 }
 
+
 /* ========================================
    MOBILE SERVICES DROPDOWN
+   CLEAN & UNNUMBERED
 ======================================== */
 
 export function MobileServicesNav({
-  index,
   onNavigate,
 }) {
   const [open, setOpen] = useState(false);
 
   return (
     <div className="border-b border-brand/10">
+
+      {/* ========================================
+          MOBILE MAIN NAVIGATION
+      ======================================== */}
+
       <div className="flex items-center justify-between gap-3">
+
         {/* MAIN MOBILE LINK */}
 
         <Link
@@ -236,23 +320,30 @@ export function MobileServicesNav({
           onClick={onNavigate}
           className="
             flex min-w-0 flex-1
-            items-center gap-4 py-4
+
+            items-center
+
+            py-4
+
             text-brand-dark
           "
         >
-          <span className="text-[10px] font-medium text-muted">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-
           <span
             className="
-              font-heading text-[19px]
-              font-medium tracking-[-0.04em]
+              min-w-0
+
+              font-heading
+
+              text-[19px]
+              font-medium
+
+              tracking-[-0.04em]
             "
           >
             Hizmetlerimiz
           </span>
         </Link>
+
 
         {/* MOBILE DROPDOWN BUTTON */}
 
@@ -265,10 +356,14 @@ export function MobileServicesNav({
           }
           aria-expanded={open}
           aria-controls="mobile-services-dropdown"
-          onClick={() => setOpen((previous) => !previous)}
+          onClick={() =>
+            setOpen((previous) => !previous)
+          }
           className="
             flex h-11 w-11 shrink-0
+
             items-center justify-center
+
             text-brand
           "
         >
@@ -276,14 +371,19 @@ export function MobileServicesNav({
             size={20}
             strokeWidth={1.6}
             className={`
-              transition-transform duration-300
+              transition-transform
+              duration-300
+
               ${open ? "rotate-180" : ""}
             `}
           />
         </button>
       </div>
 
-      {/* MOBILE EXPANDED CONTENT */}
+
+      {/* ========================================
+          MOBILE EXPANDED CONTENT
+      ======================================== */}
 
       <div
         id="mobile-services-dropdown"
@@ -291,8 +391,11 @@ export function MobileServicesNav({
         aria-hidden={!open}
         className={`
           grid overflow-hidden
+
           transition-[grid-template-rows,opacity]
+
           duration-400 ease-out
+
           ${
             open
               ? "grid-rows-[1fr] opacity-100"
@@ -301,7 +404,19 @@ export function MobileServicesNav({
         `}
       >
         <div className="min-h-0">
-          <div className="mb-4 ml-5 border-l border-brand/20 pl-4">
+
+          <div
+            className="
+              mb-4 ml-5
+
+              border-l border-brand/20
+
+              pl-4
+            "
+          >
+
+            {/* MOBILE SERVICE LINKS */}
+
             {services.map((service) => (
               <a
                 key={service.id}
@@ -309,16 +424,28 @@ export function MobileServicesNav({
                 onClick={onNavigate}
                 className="
                   flex items-center
-                  justify-between gap-3
-                  border-b border-brand/8
-                  py-3 text-[12px]
-                  leading-relaxed text-brand-dark
 
-                  transition-colors duration-300
+                  justify-between gap-3
+
+                  border-b border-brand/8
+
+                  py-3
+
+                  text-[12px]
+
+                  leading-relaxed
+
+                  text-brand-dark
+
+                  transition-colors
+                  duration-300
+
                   hover:text-brand
                 "
               >
-                <span>{service.title}</span>
+                <span>
+                  {service.title}
+                </span>
 
                 <ArrowUpRight
                   size={14}
@@ -329,22 +456,39 @@ export function MobileServicesNav({
               </a>
             ))}
 
+
+            {/* ALL SERVICES LINK */}
+
             <Link
               href="/hizmetler"
               onClick={onNavigate}
               className="
-                flex items-center justify-between
-                gap-3 pt-4 text-[12px]
-                font-semibold text-brand
+                flex items-center
+
+                justify-between gap-3
+
+                pt-4
+
+                text-[12px]
+                font-semibold
+
+                text-brand
               "
             >
-              <span>Tüm Hizmetleri Gör</span>
+              <span>
+                Tüm Hizmetleri Gör
+              </span>
 
-              <ArrowRight size={16} strokeWidth={1.6} />
+              <ArrowRight
+                size={16}
+                strokeWidth={1.6}
+              />
             </Link>
+
           </div>
         </div>
       </div>
+
     </div>
   );
 }

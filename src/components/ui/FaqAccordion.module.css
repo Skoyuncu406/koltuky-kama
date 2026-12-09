@@ -19,7 +19,6 @@
   position: relative;
 
   width: 100%;
-
   min-width: 0;
 
   border-bottom: 1px solid rgba(23, 74, 139, 0.17);
@@ -34,7 +33,7 @@
   display: grid;
 
   grid-template-columns:
-    32px minmax(0, 1fr) 38px;
+    minmax(0, 1fr) 38px;
 
   align-items: center;
 
@@ -50,8 +49,7 @@
 
   color: var(--brand-blue-dark);
 
-  transition:
-    color 300ms ease;
+  transition: color 300ms ease;
 }
 
 .question::-webkit-details-marker {
@@ -60,25 +58,6 @@
 
 .question::marker {
   content: "";
-}
-
-
-/* ========================================
-   QUESTION NUMBER
-======================================== */
-
-.number {
-  color: var(--text-muted);
-
-  font-size: 11px;
-
-  font-weight: 500;
-
-  font-variant-numeric: tabular-nums;
-
-  letter-spacing: 0.03em;
-
-  transition: color 300ms ease;
 }
 
 
@@ -173,10 +152,6 @@
   color: var(--brand-blue);
 }
 
-.item[open] .number {
-  color: var(--brand-blue);
-}
-
 .item[open] .icon {
   border-color: var(--brand-blue);
 
@@ -197,8 +172,7 @@
 ======================================== */
 
 .answer {
-  padding:
-    0 56px 27px 50px;
+  padding: 0 56px 27px 0;
 
   color: #526478;
 }
@@ -223,7 +197,7 @@
 
 
 /* ========================================
-   ANSWER REVEAL
+   ANSWER REVEAL ANIMATION
 ======================================== */
 
 .item[open] .answer {
@@ -271,6 +245,17 @@
 
 
 /* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.question:focus-visible {
+  outline: 2px solid var(--brand-blue);
+
+  outline-offset: 4px;
+}
+
+
+/* ========================================
    MOBILE RESPONSIVE
 ======================================== */
 
@@ -278,17 +263,13 @@
 
   .question {
     grid-template-columns:
-      23px minmax(0, 1fr) 32px;
+      minmax(0, 1fr) 32px;
 
-    gap: 11px;
+    gap: 12px;
 
     min-height: 74px;
 
     padding: 20px 0;
-  }
-
-  .number {
-    font-size: 10px;
   }
 
   .questionText {
@@ -308,8 +289,7 @@
   }
 
   .answer {
-    padding:
-      0 12px 22px 34px;
+    padding: 0 12px 22px 0;
   }
 
   .answer p {
@@ -328,9 +308,9 @@
 
   .question {
     grid-template-columns:
-      19px minmax(0, 1fr) 29px;
+      minmax(0, 1fr) 29px;
 
-    gap: 9px;
+    gap: 10px;
   }
 
   .questionText {
@@ -340,10 +320,6 @@
   .icon {
     width: 29px;
     height: 29px;
-  }
-
-  .answer {
-    padding-left: 28px;
   }
 
   .answer p {
@@ -359,7 +335,6 @@
 @media (prefers-reduced-motion: reduce) {
 
   .question,
-  .number,
   .icon,
   .horizontal,
   .vertical {

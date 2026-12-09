@@ -9,7 +9,6 @@ import styles from "./FaqAccordion.module.css";
 export default function FaqAccordion({
   items = [],
   groupName = "faq",
-  startIndex = 0,
   defaultOpen = false,
 }) {
   return (
@@ -29,27 +28,21 @@ export default function FaqAccordion({
 
           <summary className={styles.question}>
 
-            <span
-              className={styles.number}
-              aria-hidden="true"
-            >
-              {String(
-                startIndex + index + 1
-              ).padStart(2, "0")}
-            </span>
-
             <span className={styles.questionText}>
               {item.question}
             </span>
 
 
-            {/* PLUS / MINUS ICON */}
+            {/* ========================================
+                PLUS / MINUS ICON
+            ======================================== */}
 
             <span
               className={styles.icon}
               aria-hidden="true"
             >
               <span className={styles.horizontal} />
+
               <span className={styles.vertical} />
             </span>
 

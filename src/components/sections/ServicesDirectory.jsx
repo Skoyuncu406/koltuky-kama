@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -120,11 +119,8 @@ function ServiceList({ activeSlug, onSelect }) {
                   ${styles.serviceButton}
                   ${isActive ? styles.activeService : ""}
                 `}
+                style={{ gridTemplateColumns: "minmax(0, 1fr) auto" }}
               >
-                <span className={styles.serviceNumber}>
-                  {String(service.id).padStart(2, "0")}
-                </span>
-
                 <span className={styles.serviceName}>
                   {service.title}
                 </span>
@@ -654,9 +650,6 @@ export default function ServicesDirectory() {
                 <span>Hizmetlerimiz</span>
               </div>
 
-              <span className={styles.serviceCount}>
-                {String(services.length).padStart(2, "0")}
-              </span>
             </div>
 
             <ServiceList
@@ -698,10 +691,7 @@ export default function ServicesDirectory() {
             >
               <div className={styles.detailMetaRow}>
                 <div className={styles.detailEyebrow}>
-                  <span>
-                    HİZMET /{" "}
-                    {String(activeService.id).padStart(2, "0")}
-                  </span>
+                  <span>HİZMET</span>
 
                   <span
                     className={styles.detailEyebrowLine}
@@ -710,15 +700,6 @@ export default function ServicesDirectory() {
                   <span>ARAS TEMİZLİK</span>
                 </div>
 
-                {/* MOBILE SERVICE COUNTER */}
-
-                <span className={styles.mobilePosition}>
-                  {String(activeIndex + 1).padStart(2, "0")}
-
-                  <span>/</span>
-
-                  {String(services.length).padStart(2, "0")}
-                </span>
               </div>
 
               <h2

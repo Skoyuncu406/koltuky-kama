@@ -23,7 +23,6 @@ import WorksNav, {
 } from "./WorksNav";
 
 
-
 /* ========================================
    NAVIGATION LINKS
 ======================================== */
@@ -61,7 +60,6 @@ const navigation = [
 ];
 
 
-
 /* ========================================
    WHATSAPP ICON
 ======================================== */
@@ -89,11 +87,6 @@ function WhatsAppIcon({
 
 
 /* ========================================
-   OPTIMIZED PHONE ICON
-======================================== */
-
-
-/* ========================================
    RESPONSIVE ANIMATED PHONE ICON
 ======================================== */
 
@@ -116,9 +109,7 @@ function AnimatedPhoneIcon({
       `}
     >
 
-      {/* ========================================
-          MOBILE & DESKTOP ANIMATED RING
-      ======================================== */}
+      {/* ANIMATED RING */}
 
       <span
         aria-hidden="true"
@@ -150,9 +141,7 @@ function AnimatedPhoneIcon({
       />
 
 
-      {/* ========================================
-          PHONE ICON BACKGROUND
-      ======================================== */}
+      {/* PHONE ICON BACKGROUND */}
 
       <span
         className={`
@@ -196,11 +185,8 @@ function AnimatedPhoneIcon({
       >
         <Phone
           size={mobile ? 15 : 17}
-
           strokeWidth={1.7}
-
           aria-hidden="true"
-
           className={`
             ${
               mobile
@@ -252,9 +238,7 @@ export default function Navbar() {
     let previousProgress = -1;
 
 
-    /* ========================================
-       CALCULATE DOCUMENT DIMENSIONS
-    ======================================== */
+    /* CALCULATE DOCUMENT DIMENSIONS */
 
     const updateDimensions = () => {
       maxScroll = Math.max(
@@ -268,22 +252,14 @@ export default function Navbar() {
     };
 
 
-    /* ========================================
-       UPDATE SCROLL STATE
-    ======================================== */
+    /* UPDATE SCROLL STATE */
 
     const updateScroll = () => {
       frameId = null;
 
-
-      /* RECALCULATE ONLY WHEN NECESSARY */
-
       if (dimensionsDirty) {
         updateDimensions();
       }
-
-
-      /* CURRENT SCROLL POSITION */
 
       const scrollTop = Math.max(
         0,
@@ -291,9 +267,7 @@ export default function Navbar() {
       );
 
 
-      /* ========================================
-         NAVBAR SHRINK STATE
-      ======================================== */
+      /* NAVBAR SHRINK STATE */
 
       const nextScrolled = scrollTop > 40;
 
@@ -304,9 +278,7 @@ export default function Navbar() {
       }
 
 
-      /* ========================================
-         SCROLL PROGRESS CALCULATION
-      ======================================== */
+      /* SCROLL PROGRESS CALCULATION */
 
       const progress =
         maxScroll > 0
@@ -317,9 +289,7 @@ export default function Navbar() {
           : 0;
 
 
-      /* ========================================
-         UPDATE PROGRESS BAR
-      ======================================== */
+      /* UPDATE PROGRESS BAR */
 
       if (
         progressRef.current &&
@@ -333,9 +303,7 @@ export default function Navbar() {
     };
 
 
-    /* ========================================
-       REQUEST ANIMATION FRAME
-    ======================================== */
+    /* REQUEST ANIMATION FRAME */
 
     const scheduleUpdate = () => {
       if (frameId !== null) return;
@@ -346,18 +314,14 @@ export default function Navbar() {
     };
 
 
-    /* ========================================
-       SCROLL EVENT
-    ======================================== */
+    /* SCROLL EVENT */
 
     const handleScroll = () => {
       scheduleUpdate();
     };
 
 
-    /* ========================================
-       RESIZE EVENT
-    ======================================== */
+    /* RESIZE EVENT */
 
     const handleResize = () => {
       dimensionsDirty = true;
@@ -366,16 +330,12 @@ export default function Navbar() {
     };
 
 
-    /* ========================================
-       INITIAL SCROLL UPDATE
-    ======================================== */
+    /* INITIAL SCROLL UPDATE */
 
     updateScroll();
 
 
-    /* ========================================
-       EVENT LISTENERS
-    ======================================== */
+    /* EVENT LISTENERS */
 
     window.addEventListener(
       "scroll",
@@ -399,9 +359,7 @@ export default function Navbar() {
     );
 
 
-    /* ========================================
-       DOCUMENT RESIZE OBSERVER
-    ======================================== */
+    /* DOCUMENT RESIZE OBSERVER */
 
     const resizeObserver =
       typeof ResizeObserver !== "undefined"
@@ -415,9 +373,7 @@ export default function Navbar() {
     );
 
 
-    /* ========================================
-       CLEANUP
-    ======================================== */
+    /* CLEANUP */
 
     return () => {
       window.removeEventListener(
@@ -512,7 +468,7 @@ export default function Navbar() {
 
 
   /* ========================================
-     RENDER
+     NAVBAR RENDER
   ======================================== */
 
   return (
@@ -551,7 +507,7 @@ export default function Navbar() {
     >
 
       {/* ========================================
-          OPTIMIZED PREMIUM SCROLL PROGRESS BAR
+          PREMIUM SCROLL PROGRESS BAR
       ======================================== */}
 
       <div
@@ -712,24 +668,23 @@ export default function Navbar() {
             DESKTOP NAVIGATION
         ======================================== */}
 
-<nav
-  aria-label="Ana navigasyon"
-  className="
-    hidden min-w-0 flex-1
-    items-center justify-center
+        <nav
+          aria-label="Ana navigasyon"
+          className="
+            hidden min-w-0 flex-1
 
-    gap-3
+            items-center justify-center
 
-    xl:flex
-    min-[1440px]:gap-5
-    2xl:gap-6
-  "
->
+            gap-3
+
+            xl:flex
+            min-[1440px]:gap-5
+            2xl:gap-6
+          "
+        >
           {navigation.map((item) => {
 
-            /* ========================================
-               SERVICES DROPDOWN
-            ======================================== */
+            /* SERVICES DROPDOWN */
 
             if (
               item.href === "/#hizmetlerimiz"
@@ -742,9 +697,7 @@ export default function Navbar() {
             }
 
 
-            /* ========================================
-               BEFORE & AFTER DROPDOWN
-            ======================================== */
+            /* BEFORE & AFTER DROPDOWN */
 
             if (
               item.href === "/#oncesi-sonrasi"
@@ -757,9 +710,7 @@ export default function Navbar() {
             }
 
 
-            /* ========================================
-               STANDARD NAVIGATION LINKS
-            ======================================== */
+            /* STANDARD DESKTOP LINKS */
 
             return (
               <Link
@@ -798,9 +749,7 @@ export default function Navbar() {
           "
         >
 
-          {/* ========================================
-              DESKTOP PHONE BUTTON
-          ======================================== */}
+          {/* DESKTOP PHONE BUTTON */}
 
           <a
             href={company.phoneHref}
@@ -839,9 +788,7 @@ export default function Navbar() {
           </a>
 
 
-          {/* ========================================
-              DESKTOP SEPARATOR
-          ======================================== */}
+          {/* DESKTOP SEPARATOR */}
 
           <span
             aria-hidden="true"
@@ -857,9 +804,7 @@ export default function Navbar() {
           />
 
 
-          {/* ========================================
-              DESKTOP WHATSAPP BUTTON
-          ======================================== */}
+          {/* DESKTOP WHATSAPP BUTTON */}
 
           <a
             href={whatsappLink}
@@ -920,9 +865,7 @@ export default function Navbar() {
           "
         >
 
-          {/* ========================================
-              MOBILE PHONE BUTTON & NUMBER
-          ======================================== */}
+          {/* MOBILE PHONE BUTTON & NUMBER */}
 
           <a
             href={company.phoneHref}
@@ -961,7 +904,7 @@ export default function Navbar() {
 
 
           {/* ========================================
-              MOBILE MENU BUTTON
+              MOBILE HAMBURGER BUTTON
           ======================================== */}
 
           <button
@@ -1044,12 +987,14 @@ export default function Navbar() {
               `}
             />
           </button>
+
         </div>
       </div>
 
 
       {/* ========================================
           MOBILE NAVIGATION
+          CLEAN & UNNUMBERED MENU
       ======================================== */}
 
       <div
@@ -1096,11 +1041,9 @@ export default function Navbar() {
               className="flex flex-col"
             >
               {navigation.map(
-                (item, index) => {
+                (item) => {
 
-                  /* ========================================
-                     MOBILE SERVICES DROPDOWN
-                  ======================================== */
+                  /* MOBILE SERVICES DROPDOWN */
 
                   if (
                     item.href === "/#hizmetlerimiz"
@@ -1108,7 +1051,7 @@ export default function Navbar() {
                     return (
                       <MobileServicesNav
                         key={item.href}
-                        index={index}
+                        
                         onNavigate={() =>
                           setMenuOpen(false)
                         }
@@ -1117,9 +1060,7 @@ export default function Navbar() {
                   }
 
 
-                  /* ========================================
-                     MOBILE BEFORE & AFTER DROPDOWN
-                  ======================================== */
+                  /* MOBILE BEFORE & AFTER DROPDOWN */
 
                   if (
                     item.href === "/#oncesi-sonrasi"
@@ -1127,7 +1068,7 @@ export default function Navbar() {
                     return (
                       <MobileWorksNav
                         key={item.href}
-                        index={index}
+                       
                         onNavigate={() =>
                           setMenuOpen(false)
                         }
@@ -1138,6 +1079,7 @@ export default function Navbar() {
 
                   /* ========================================
                      STANDARD MOBILE LINKS
+                     WITHOUT DECORATIVE NUMBERS
                   ======================================== */
 
                   return (
@@ -1166,46 +1108,23 @@ export default function Navbar() {
                         motion-reduce:transition-none
                       "
                     >
-                      <div
+
+                      {/* LINK TITLE */}
+
+                      <span
                         className="
-                          flex min-w-0
-                          items-center gap-4
+                          min-w-0
+
+                          font-heading
+
+                          text-[19px]
+                          font-medium
+
+                          tracking-[-0.04em]
                         "
                       >
-
-                        {/* LINK NUMBER */}
-
-                        <span
-                          className="
-                            shrink-0
-
-                            text-[10px]
-                            font-medium
-
-                            text-muted
-                          "
-                        >
-                          {String(
-                            index + 1
-                          ).padStart(2, "0")}
-                        </span>
-
-
-                        {/* LINK TITLE */}
-
-                        <span
-                          className="
-                            font-heading
-
-                            text-[19px]
-                            font-medium
-
-                            tracking-[-0.04em]
-                          "
-                        >
-                          {item.label}
-                        </span>
-                      </div>
+                        {item.label}
+                      </span>
 
 
                       {/* LINK ARROW */}
@@ -1226,6 +1145,7 @@ export default function Navbar() {
                           motion-reduce:transition-none
                         "
                       />
+
                     </Link>
                   );
                 }
@@ -1245,9 +1165,7 @@ export default function Navbar() {
               "
             >
 
-              {/* ========================================
-                  MOBILE WHATSAPP BUTTON
-              ======================================== */}
+              {/* MOBILE WHATSAPP BUTTON */}
 
               <a
                 href={whatsappLink}
@@ -1290,9 +1208,7 @@ export default function Navbar() {
               </a>
 
 
-              {/* ========================================
-                  COMPANY ADDRESS
-              ======================================== */}
+              {/* COMPANY ADDRESS */}
 
               <p
                 className="
@@ -1303,10 +1219,12 @@ export default function Navbar() {
               >
                 {company.address}
               </p>
+
             </div>
           </div>
         )}
       </div>
+
     </header>
   );
 }
